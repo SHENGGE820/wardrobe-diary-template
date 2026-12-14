@@ -1,0 +1,13 @@
+{
+  "name": "穿搭日記｜Closet Studio",
+  "short_name": "穿搭日記",
+  "description": "個人衣櫃設計版穿搭日記，支援每日輪替推薦、自由配衣與離線記錄。",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#141619",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

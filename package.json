@@ -1,0 +1,13 @@
+﻿{
+  "name": "wardrobe-diary-template",
+  "version": "2.0.0",
+  "private": false,
+  "description": "衣櫃設計版穿搭日記 App 模板（支援自訂單品、圖片上傳、輪替推薦與離線安裝）",
+  "scripts": {
+    "pack": "node pack.cjs",
+    "test": "node test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.50.0"
+  }
+}
