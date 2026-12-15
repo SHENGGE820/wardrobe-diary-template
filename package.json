@@ -1,13 +1,27 @@
-﻿{
+{
   "name": "wardrobe-diary-template",
   "version": "2.0.0",
   "private": false,
-  "description": "衣櫃設計版穿搭日記 App 模板（支援自訂單品、圖片上傳、輪替推薦與離線安裝）",
+  "type": "module",
+  "description": "木衣櫃版穿搭日記，含原創穿搭插畫、配衣與離線衣櫥",
   "scripts": {
-    "pack": "node pack.cjs",
-    "test": "node test.cjs"
+    "pack": "node build-mirror.mjs",
+    "pack:prototype": "node pack.cjs",
+    "serve": "node serve.cjs",
+    "test": "node test.cjs",
+    "test:studio": "node test-studio.cjs",
+    "test:mirror": "node test-mirror.cjs",
+    "test:fit": "node test-body-fit.mjs && node test-body-ui.cjs",
+    "test:face": "node test-face-ui.cjs",
+    "test:layers": "node test-layers-ui.cjs",
+    "me": "node tools/me.mjs"
   },
   "devDependencies": {
-    "playwright": "^1.50.0"
+    "esbuild": "0.25.12",
+    "playwright": "^1.50.0",
+    "sharp": "0.35.6"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.21"
   }
 }

@@ -1,0 +1,6 @@
+Use your image generation tool in EDIT mode on the base mannequin image F:/game/wardrobe-diary-template/prototype/layered/raw/base-f.png (load it with view_image first so it is in context, then edit it). The other attached images are only garment references. Save the final edited PNG to F:/game/wardrobe-diary-template/prototype/layered/raw/dressed-f.png. Do not modify any other file.
+
+Edit instructions — keep EVERYTHING identical to the base image: same canvas size, same framing and scale, same exact pose and body outline, same arm and hand positions, same face, hair, skin tone, lighting, art style and background (transparent or plain white exactly as in the base). Only dress the figure in these three items, replacing the grey tank top, grey shorts and bare feet:
+1) the cream-white fitted crew-neck short-sleeve T-shirt from ref/item44.png, worn untucked so the hem sits just over the jeans waistband; 2) the light-blue wide-leg washed denim jeans from ref/item64.png, full length, hem breaking over the shoes; 3) white leather low-top sneakers with black side stripes and a gum sole like ref/item84.png (adidas Samba OG style, no visible logo text).
+The garments must follow the body exactly as posed; do not move the arms, legs or head; no bags, no accessories, no extra props. Keep correct hands (five fingers) and feet.
+Reply with only the saved file path.

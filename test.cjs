@@ -2,7 +2,7 @@ const {chromium}=require('playwright'),assert=require('assert')
 ;(async()=>{const b=await chromium.launch({channel:'msedge'});try{
   const p=await b.newPage()
   p.on('pageerror',e=>{console.log('PAGEERROR:',e.message);process.exitCode=1})
-  await p.goto(require('url').pathToFileURL(process.cwd()+'/index.html').href)
+  await p.goto(require('url').pathToFileURL(process.cwd()+'/classic.html').href)
   for(const w of [1280,375]){await p.setViewportSize({width:w,height:840});assert(await p.evaluate('document.documentElement.scrollWidth<=innerWidth'))}
   assert.equal(await p.evaluate('pool().length'),3)
   await p.setViewportSize({width:1280,height:840})

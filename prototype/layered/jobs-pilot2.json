@@ -1,0 +1,64 @@
+[
+ {
+  "out": "raw/sheets/regular/m-top-4_5_6.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-regular.png",
+   "ref/items/4.png",
+   "ref/items/5.png",
+   "ref/items/6.png"
+  ],
+  "panels": [
+   "m-top-4.png",
+   "m-top-5.png",
+   "m-top-6.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-regular.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「石灰立領半拉鍊」 (GU), cut type \"zip\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「軍綠翻領工作襯衫」 (GU), cut type \"work\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「炭灰雙袋工裝外套」 (GU), cut type \"work\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/regular/f-bottom-64-84_65-85_66-86.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-regular.png",
+   "ref/items/64.png",
+   "ref/items/84.png",
+   "ref/items/65.png",
+   "ref/items/85.png",
+   "ref/items/66.png",
+   "ref/items/86.png"
+  ],
+  "panels": [
+   "f-bottom-64-84.png",
+   "f-bottom-65-85.png",
+   "f-bottom-66-86.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-regular.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「淡藍寬版牛仔褲」 (UNIQLO), cut type \"denim\" (reference 1) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「中藍高腰直筒褲」 (GU), cut type \"straight\" (reference 3) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「灰褐錐形長褲」 (UNIQLO), cut type \"taper\" (reference 5) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-f-lean.png",
+  "images": [
+   "raw/base-f-lean.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-lean.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing a plain light-grey sports bra (high neckline, full coverage) and plain light-grey boyshort briefs, barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-m-full.png",
+  "images": [
+   "raw/base-m-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing shirtless with plain fitted light-grey boxer briefs (mid-thigh length), barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-f-full.png",
+  "images": [
+   "raw/base-f-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing a plain light-grey sports bra (high neckline, full coverage) and plain light-grey boyshort briefs, barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ }
+]

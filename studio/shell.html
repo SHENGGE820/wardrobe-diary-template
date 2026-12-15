@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f3ed">
+  <meta name="description" content="用可調身形的人台試穿，從 88 件入門單品搭出自己的穿搭。">
+  <title>穿搭日記｜朋友版</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./studio/studio.css">
+  <script src="./studio/studio.bundle.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand"><span class="mark" aria-hidden="true"></span><span>穿搭日記<small>朋友版</small></span></div>
+    <nav class="tabs" aria-label="主選單">
+      <button data-action="tab" data-tab="studio" aria-current="page"><i data-icon="studio"></i>試衣間</button>
+      <button data-action="tab" data-tab="closet"><i data-icon="closet"></i>衣櫥</button>
+      <button data-action="tab" data-tab="saved"><i data-icon="saved"></i>收藏</button>
+      <button data-action="tab" data-tab="log"><i data-icon="log"></i>紀錄</button>
+    </nav>
+    <button class="utility" id="settings" data-action="settings" aria-label="設定與備份"><i data-icon="settings"></i></button>
+  </header>
+  <main id="main">
+    <section id="studio" aria-labelledby="studio-title">
+      <div class="workbench">
+        <section class="fitting">
+          <div class="heading">
+            <div><h1 id="studio-title">試衣間</h1><p id="body-caption"></p></div>
+            <button class="outline" data-action="body"><i data-icon="body"></i>調整人台</button>
+          </div>
+          <div class="stage">
+            <div id="outfit-shelves" class="bay" aria-label="目前搭配"></div>
+            <div class="mirror">
+              <canvas id="avatar" role="img" aria-label="即時全身穿搭插畫"></canvas>
+              <div class="avatar-fallback" id="avatar-fallback" hidden></div>
+              <button class="change-prev" aria-label="上一套穿搭" data-action="swap" data-turn="-1"><i data-icon="left"></i></button>
+              <button class="change-next" aria-label="下一套穿搭" data-action="swap" data-turn="1"><i data-icon="right"></i></button>
+            </div>
+            <div class="bay profile-shelves" aria-label="調整人物">
+              <button class="shelf" data-action="zoom" id="fit-hint" aria-pressed="false"><i data-icon="portrait"></i><span>看臉</span></button>
+              <button class="shelf" data-action="direct-portrait"><i data-icon="photo"></i><span>換頭像</span></button>
+              <button class="shelf" data-action="body"><i data-icon="body"></i><span>身形</span></button>
+            </div>
+          </div>
+          <div class="wearing" id="wearing"></div>
+          <div class="stage-actions">
+            <button class="outline" data-action="swap" data-turn="1">換一套</button>
+            <button class="solid" data-action="save"><i data-icon="saved"></i>收藏這套</button>
+            <button class="outline" data-action="record"><i data-icon="log"></i>記下穿搭</button>
+          </div>
+        </section>
+        <section class="rack" aria-labelledby="rack-title">
+          <div class="heading rack-heading">
+            <div><h2 id="rack-title">衣櫥</h2><p id="rack-summary"></p></div>
+            <button class="text-button" data-action="tab" data-tab="closet">展開衣櫥 <span aria-hidden="true">↗</span></button>
+          </div>
+          <div id="rack-tools" class="tools"></div>
+          <div id="rack-items" class="pieces"></div>
+        </section>
+      </div>
+    </section>
+    <section id="closet" class="standalone" hidden>
+      <div class="heading">
+        <div><h1>衣櫥</h1><p>挑一件放進試衣間。你也可以加自己的衣服。</p></div>
+        <button class="solid" data-action="custom"><i data-icon="plus"></i>新增單品</button>
+      </div>
+      <div id="closet-tools" class="tools"></div>
+      <div id="closet-items" class="pieces"></div>
+    </section>
+    <section id="saved" class="standalone" hidden>
+      <div class="heading"><div><h1>收藏</h1><p>把喜歡的組合留著，下次一鍵重穿。</p></div></div>
+      <div id="saved-items" class="rows"></div>
+    </section>
+    <section id="log" class="standalone" hidden>
+      <div class="heading"><div><h1>穿搭紀錄</h1><p>按日期查看你記下的穿搭。</p></div></div>
+      <div id="log-items" class="rows"></div>
+    </section>
+  </main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div id="status" class="toast" role="status" aria-live="polite"></div>
+  <noscript>請啟用 JavaScript 使用試衣間。</noscript>
+</body>
+</html>

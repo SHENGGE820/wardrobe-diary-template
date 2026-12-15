@@ -1,0 +1,10 @@
+Use your image generation tool to create exactly ONE new image, then save the final PNG file to F:/game/wardrobe-diary-template/prototype/layered/raw/base-f.png (create folders if needed). Do not edit any other file.
+
+Image spec:
+- Portrait 1024x1536, transparent background (if transparency is not available, use a perfectly flat pure white #FFFFFF background with no floor shadow).
+- Art style: match the attached reference illustration exactly — semi-realistic painted fashion illustration, same line quality, skin rendering, soft shading and colour density.
+- Subject: an original adult woman (East Asian, mid-20s, chin-length bob dark-brown hair), same character look as ref/look4.png. Full body from top of head to soles of feet; head top at about 3% of the height, feet at about 97%, centred horizontally.
+- Pose (very important, this is a base mannequin for clothing layers): front view, standing straight, weight on both feet, feet hip-width apart with toes slightly outward, both arms hanging relaxed and held slightly away from the torso (about 12-15 degrees) with open relaxed hands beside the thighs, not touching the body, no hands in pockets; head straight, looking at the viewer; body nearly symmetrical.
+- Clothing: neutral base layer only — a plain fitted light-grey sleeveless tank top and plain fitted light-grey shorts ending at mid-thigh; barefoot; no logos, no jewellery, no accessories.
+- Anatomy must be correct: five fingers on each hand, both feet complete, natural joints, natural proportions (fashion model, about 8 heads tall).
+Reply with only the saved file path.

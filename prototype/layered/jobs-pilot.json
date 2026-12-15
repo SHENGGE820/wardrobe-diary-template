@@ -1,0 +1,52 @@
+[
+ {
+  "out": "raw/regular/m-top-11.png",
+  "images": [
+   "raw/base-m-regular.png",
+   "ref/items/11.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-regular.png (load it with view_image first so it is in context, then edit it). The other attached image is only a garment reference (a flat-lay product picture). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in this top: 「深藍針織 Polo」 (UNIQLO), cut type \"polo\", matching the reference picture's colour, fabric, pattern, collar, buttons, pockets and details. Wear it closed (buttoned or zipped up) and untucked, with its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the top changes: keep the grey shorts and bare feet exactly as they are. The top must fit this body shape naturally. No bag, no accessories. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/regular/m-bottom-22-42.png",
+  "images": [
+   "raw/base-m-regular.png",
+   "ref/items/22.png",
+   "ref/items/42.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-regular.png (load it with view_image first so it is in context, then edit it). The other attached images are only garment references (flat-lay product pictures). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in these bottoms: 「砂岩色棉質直筒褲」 (UNIQLO), cut type \"straight\", matching the reference picture's colour, fabric, length, width and details (pockets, pleats, seams, wash); worn at its natural rise, full true length. Also put on these shoes: 「Chuck 70｜黑白」 (Converse), cut type \"canvas\", matching the reference (no visible logo text). Tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only the bottoms and shoes change; the tank top stays the same plain grey tank (just tucked in). The bottoms must fit this body shape naturally. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/regular/m-open-5.png",
+  "images": [
+   "raw/base-m-regular.png",
+   "ref/items/5.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-regular.png (load it with view_image first so it is in context, then edit it). The other attached image is only a garment reference (a flat-lay product picture). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in this outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach): 「軍綠翻領工作襯衫」 (GU), cut type \"work\", matching the reference picture's colour, fabric and details; sleeves at their true length, hem at its true length. Only add this open outer layer: keep the grey tank top, grey shorts and bare feet exactly as they are. Fit this body shape naturally. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/regular/f-top-45.png",
+  "images": [
+   "raw/base-f-regular.png",
+   "ref/items/45.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-regular.png (load it with view_image first so it is in context, then edit it). The other attached image is only a garment reference (a flat-lay product picture). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in this top: 「炭灰短版棉T」 (GU), cut type \"crop\", matching the reference picture's colour, fabric, pattern, collar, buttons, pockets and details. Wear it closed (buttoned or zipped up) and untucked, with its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the top changes: keep the grey shorts and bare feet exactly as they are. The top must fit this body shape naturally. No bag, no accessories. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/regular/f-bottom-77-85.png",
+  "images": [
+   "raw/base-f-regular.png",
+   "ref/items/77.png",
+   "ref/items/85.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-regular.png (load it with view_image first so it is in context, then edit it). The other attached images are only garment references (flat-lay product pictures). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in these bottoms: 「黑色 A 字短裙」 (GU), cut type \"skirt\", matching the reference picture's colour, fabric, length, width and details (pockets, pleats, seams, wash); worn at its natural rise, full true length. Also put on these shoes: 「Chuck 70｜米白」 (Converse), cut type \"canvas\", matching the reference (no visible logo text). Tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only the bottoms and shoes change; the tank top stays the same plain grey tank (just tucked in). The bottoms must fit this body shape naturally. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/regular/f-open-50.png",
+  "images": [
+   "raw/base-f-regular.png",
+   "ref/items/50.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-regular.png (load it with view_image first so it is in context, then edit it). The other attached image is only a garment reference (a flat-lay product picture). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress the figure in this outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach): 「靛青短版牛仔外套」 (GU), cut type \"work\", matching the reference picture's colour, fabric and details; sleeves at their true length, hem at its true length. Only add this open outer layer: keep the grey tank top, grey shorts and bare feet exactly as they are. Fit this body shape naturally. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ }
+]

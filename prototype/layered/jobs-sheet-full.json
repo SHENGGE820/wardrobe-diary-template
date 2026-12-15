@@ -1,0 +1,634 @@
+[
+ {
+  "out": "raw/sheets/full/m-top-0_1_2.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/0.png",
+   "ref/items/1.png",
+   "ref/items/2.png"
+  ],
+  "panels": [
+   "m-top-0.png",
+   "m-top-1.png",
+   "m-top-2.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「棉質寬版白T」 (UNIQLO), cut type \"tee\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「深藍五分袖厚T」 (UNIQLO), cut type \"box\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「墨綠口袋T」 (GU), cut type \"pocket\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-3_4_5.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/3.png",
+   "ref/items/4.png",
+   "ref/items/5.png"
+  ],
+  "panels": [
+   "m-top-3.png",
+   "m-top-4.png",
+   "m-top-5.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「米白海軍條紋長袖」 (UNIQLO), cut type \"stripe\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「石灰立領半拉鍊」 (GU), cut type \"zip\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「軍綠翻領工作襯衫」 (GU), cut type \"work\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-6_7_8.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/6.png",
+   "ref/items/7.png",
+   "ref/items/8.png"
+  ],
+  "panels": [
+   "m-top-6.png",
+   "m-top-7.png",
+   "m-top-8.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「炭灰雙袋工裝外套」 (GU), cut type \"work\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「靛藍牛仔襯衫」 (UNIQLO), cut type \"shirt\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「砂色斜紋工作外套」 (UNIQLO), cut type \"work\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-9_10_11.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/9.png",
+   "ref/items/10.png",
+   "ref/items/11.png"
+  ],
+  "panels": [
+   "m-top-9.png",
+   "m-top-10.png",
+   "m-top-11.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「煤黑寬袖連帽上衣」 (GU), cut type \"hood\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「天藍牛津襯衫」 (UNIQLO), cut type \"shirt\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「深藍針織 Polo」 (UNIQLO), cut type \"polo\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-12_13_14.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/12.png",
+   "ref/items/13.png",
+   "ref/items/14.png"
+  ],
+  "panels": [
+   "m-top-12.png",
+   "m-top-13.png",
+   "m-top-14.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「米杏細針織圓領」 (UNIQLO), cut type \"long\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「黑色短版襯衫」 (GU), cut type \"camp\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「灰褐針織開襟」 (GU), cut type \"cardigan\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-15_16_17.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/15.png",
+   "ref/items/16.png",
+   "ref/items/17.png"
+  ],
+  "panels": [
+   "m-top-15.png",
+   "m-top-16.png",
+   "m-top-17.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「酒紅落肩大學T」 (GU), cut type \"long\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「燕麥羅紋亨利領」 (UNIQLO), cut type \"polo\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「皇家藍教練外套」 (GU), cut type \"work\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-top-18_19.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/18.png",
+   "ref/items/19.png"
+  ],
+  "panels": [
+   "m-top-18.png",
+   "m-top-19.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「煙灰連帽拉鍊外套」 (GU), cut type \"hood\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「黑白細條紋T」 (UNIQLO), cut type \"stripe\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-20-40_21-41_22-42.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/20.png",
+   "ref/items/40.png",
+   "ref/items/21.png",
+   "ref/items/41.png",
+   "ref/items/22.png",
+   "ref/items/42.png"
+  ],
+  "panels": [
+   "m-bottom-20-40.png",
+   "m-bottom-21-41.png",
+   "m-bottom-22-42.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「水洗藍寬直牛仔褲」 (UNIQLO), cut type \"denim\" (reference 1) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「原色靛藍直筒牛仔褲」 (UNIQLO), cut type \"straight\" (reference 3) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「砂岩色棉質直筒褲」 (UNIQLO), cut type \"straight\" (reference 5) and shoes 「Chuck 70｜黑白」 (Converse), cut type \"canvas\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-23-43_24-40_25-41.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/23.png",
+   "ref/items/43.png",
+   "ref/items/24.png",
+   "ref/items/40.png",
+   "ref/items/25.png",
+   "ref/items/41.png"
+  ],
+  "panels": [
+   "m-bottom-23-43.png",
+   "m-bottom-24-40.png",
+   "m-bottom-25-41.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「黑色錐形長褲」 (UNIQLO), cut type \"taper\" (reference 1) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「深灰輕便短褲」 (GU), cut type \"short\" (reference 3) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「軍綠多袋工裝褲」 (GU), cut type \"cargo\" (reference 5) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-26-42_27-43_28-40.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/26.png",
+   "ref/items/42.png",
+   "ref/items/27.png",
+   "ref/items/43.png",
+   "ref/items/28.png",
+   "ref/items/40.png"
+  ],
+  "panels": [
+   "m-bottom-26-42.png",
+   "m-bottom-27-43.png",
+   "m-bottom-28-40.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「木炭寬版工裝褲」 (UNIQLO), cut type \"cargo\" (reference 1) and shoes 「Chuck 70｜黑白」 (Converse), cut type \"canvas\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「灰綠降落傘褲」 (GU), cut type \"balloon\" (reference 3) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「米白木匠牛仔褲」 (UNIQLO), cut type \"cargo\" (reference 5) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-29-41_30-42_31-43.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/29.png",
+   "ref/items/41.png",
+   "ref/items/30.png",
+   "ref/items/42.png",
+   "ref/items/31.png",
+   "ref/items/43.png"
+  ],
+  "panels": [
+   "m-bottom-29-41.png",
+   "m-bottom-30-42.png",
+   "m-bottom-31-43.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「茶棕工裝短褲」 (GU), cut type \"cargoShort\" (reference 1) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「深灰打褶西裝褲」 (UNIQLO), cut type \"pleat\" (reference 3) and shoes 「Chuck 70｜黑白」 (Converse), cut type \"canvas\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「深藍九分長褲」 (UNIQLO), cut type \"ankle\" (reference 5) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-32-40_33-41_34-42.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/32.png",
+   "ref/items/40.png",
+   "ref/items/33.png",
+   "ref/items/41.png",
+   "ref/items/34.png",
+   "ref/items/42.png"
+  ],
+  "panels": [
+   "m-bottom-32-40.png",
+   "m-bottom-33-41.png",
+   "m-bottom-34-42.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「暖灰雙褶寬褲」 (GU), cut type \"pleat\" (reference 1) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「淺杏錐形卡其褲」 (UNIQLO), cut type \"taper\" (reference 3) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「黑色垂墜直筒褲」 (GU), cut type \"straight\" (reference 5) and shoes 「Chuck 70｜黑白」 (Converse), cut type \"canvas\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-35-43_36-40_37-41.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/35.png",
+   "ref/items/43.png",
+   "ref/items/36.png",
+   "ref/items/40.png",
+   "ref/items/37.png",
+   "ref/items/41.png"
+  ],
+  "panels": [
+   "m-bottom-35-43.png",
+   "m-bottom-36-40.png",
+   "m-bottom-37-41.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「霧藍弧形牛仔褲」 (GU), cut type \"balloon\" (reference 1) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「褪黑直筒牛仔褲」 (GU), cut type \"denim\" (reference 3) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「麻灰束口運動褲」 (GU), cut type \"jog\" (reference 5) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-bottom-38-42_39-43.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/38.png",
+   "ref/items/42.png",
+   "ref/items/39.png",
+   "ref/items/43.png"
+  ],
+  "panels": [
+   "m-bottom-38-42.png",
+   "m-bottom-39-43.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「橄欖尼龍短褲」 (GU), cut type \"short\" (reference 1) and shoes 「Chuck 70｜黑白」 (Converse), cut type \"canvas\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「煙棕燈芯絨寬褲」 (UNIQLO), cut type \"denim\" (reference 3) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 4, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-open-5_6_7.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/5.png",
+   "ref/items/6.png",
+   "ref/items/7.png"
+  ],
+  "panels": [
+   "m-open-5.png",
+   "m-open-6.png",
+   "m-open-7.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach):\n- LEFT figure: 「軍綠翻領工作襯衫」 (GU), cut type \"work\", matching reference 1.\n- MIDDLE figure: 「炭灰雙袋工裝外套」 (GU), cut type \"work\", matching reference 2.\n- RIGHT figure: 「靛藍牛仔襯衫」 (UNIQLO), cut type \"shirt\", matching reference 3.\nSleeves and hem at their true length. Only add the open outer layers: keep each figure's grey tank top, grey shorts and bare feet exactly as they are. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/m-open-8.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-m-full.png",
+   "ref/items/8.png"
+  ],
+  "panels": [
+   "m-open-8.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-m-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach):\n- LEFT figure: 「砂色斜紋工作外套」 (UNIQLO), cut type \"work\", matching reference 1.\nSleeves and hem at their true length. Only add the open outer layers: keep each figure's grey tank top, grey shorts and bare feet exactly as they are. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-44_45_46.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/44.png",
+   "ref/items/45.png",
+   "ref/items/46.png"
+  ],
+  "panels": [
+   "f-top-44.png",
+   "f-top-45.png",
+   "f-top-46.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「奶油白合身圓領T」 (UNIQLO), cut type \"tee\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「炭灰短版棉T」 (GU), cut type \"crop\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「灰紫羅紋長袖」 (GU), cut type \"long\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-47_48_49.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/47.png",
+   "ref/items/48.png",
+   "ref/items/49.png"
+  ],
+  "panels": [
+   "f-top-47.png",
+   "f-top-48.png",
+   "f-top-49.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「黑白橫紋長袖T」 (UNIQLO), cut type \"stripe\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「榛果色圓領針織」 (UNIQLO), cut type \"long\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「鼠尾草綠短袖工作襯衫」 (GU), cut type \"camp\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-50_51_52.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/50.png",
+   "ref/items/51.png",
+   "ref/items/52.png"
+  ],
+  "panels": [
+   "f-top-50.png",
+   "f-top-51.png",
+   "f-top-52.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「靛青短版牛仔外套」 (GU), cut type \"work\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「奶油雙袋斜紋外套」 (UNIQLO), cut type \"work\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「灰藍牛津寬襯衫」 (UNIQLO), cut type \"shirt\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-53_54_55.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/53.png",
+   "ref/items/54.png",
+   "ref/items/55.png"
+  ],
+  "panels": [
+   "f-top-53.png",
+   "f-top-54.png",
+   "f-top-55.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「煙黑工裝襯衫」 (GU), cut type \"work\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「白色府綢長袖襯衫」 (UNIQLO), cut type \"shirt\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「海軍藍短袖針織 Polo」 (UNIQLO), cut type \"polo\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-56_57_58.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/56.png",
+   "ref/items/57.png",
+   "ref/items/58.png"
+  ],
+  "panels": [
+   "f-top-56.png",
+   "f-top-57.png",
+   "f-top-58.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「淺灰 V 領開襟上衣」 (GU), cut type \"cardigan\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「淺杏短版針織上衣」 (UNIQLO), cut type \"crop\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「玫瑰棕半開襟上衣」 (GU), cut type \"zip\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-59_60_61.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/59.png",
+   "ref/items/60.png",
+   "ref/items/61.png"
+  ],
+  "panels": [
+   "f-top-59.png",
+   "f-top-60.png",
+   "f-top-61.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「莓紅短版連帽上衣」 (GU), cut type \"hood\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「粉霧藍落肩大學T」 (GU), cut type \"long\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\n- RIGHT figure: 「深墨綠五分袖上衣」 (UNIQLO), cut type \"box\", matching reference 3's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-top-62_63.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/62.png",
+   "ref/items/63.png"
+  ],
+  "panels": [
+   "f-top-62.png",
+   "f-top-63.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one top:\n- LEFT figure: 「黑色短版拉鍊外套」 (GU), cut type \"zip\", matching reference 1's colour, fabric, pattern, collar, buttons, pockets and details.\n- MIDDLE figure: 「淺燕麥口袋短T」 (UNIQLO), cut type \"pocket\", matching reference 2's colour, fabric, pattern, collar, buttons, pockets and details.\nEach top is worn closed (buttoned or zipped up) and untucked, its hem hanging naturally over the grey shorts at its true length; sleeves at their true length. Only the tops change: keep each figure's grey shorts and bare feet exactly as they are. Each top fits the body naturally. No bags, no accessories. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-64-84_65-85_66-86.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/64.png",
+   "ref/items/84.png",
+   "ref/items/65.png",
+   "ref/items/85.png",
+   "ref/items/66.png",
+   "ref/items/86.png"
+  ],
+  "panels": [
+   "f-bottom-64-84.png",
+   "f-bottom-65-85.png",
+   "f-bottom-66-86.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「淡藍寬版牛仔褲」 (UNIQLO), cut type \"denim\" (reference 1) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「中藍高腰直筒褲」 (GU), cut type \"straight\" (reference 3) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「灰褐錐形長褲」 (UNIQLO), cut type \"taper\" (reference 5) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-67-87_68-84_69-85.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/67.png",
+   "ref/items/87.png",
+   "ref/items/68.png",
+   "ref/items/84.png",
+   "ref/items/69.png",
+   "ref/items/85.png"
+  ],
+  "panels": [
+   "f-bottom-67-87.png",
+   "f-bottom-68-84.png",
+   "f-bottom-69-85.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「原色高腰牛仔短褲」 (GU), cut type \"short\" (reference 1) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「米白窄 A 字長裙」 (GU), cut type \"midi\" (reference 3) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「苔綠繭型工裝褲」 (UNIQLO), cut type \"cargo\" (reference 5) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-70-86_71-87_72-84.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/70.png",
+   "ref/items/86.png",
+   "ref/items/71.png",
+   "ref/items/87.png",
+   "ref/items/72.png",
+   "ref/items/84.png"
+  ],
+  "panels": [
+   "f-bottom-70-86.png",
+   "f-bottom-71-87.png",
+   "f-bottom-72-84.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「石灰輕型氣球褲」 (GU), cut type \"balloon\" (reference 1) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「深棕垂墜氣球褲」 (GU), cut type \"balloon\" (reference 3) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「炭灰尼龍工裝短褲」 (GU), cut type \"cargoShort\" (reference 5) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-73-85_74-86_75-87.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/73.png",
+   "ref/items/85.png",
+   "ref/items/74.png",
+   "ref/items/86.png",
+   "ref/items/75.png",
+   "ref/items/87.png"
+  ],
+  "panels": [
+   "f-bottom-73-85.png",
+   "f-bottom-74-86.png",
+   "f-bottom-75-87.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「沙色工裝中長裙」 (GU), cut type \"midi\" (reference 1) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「深灰打褶寬西裝褲」 (UNIQLO), cut type \"pleat\" (reference 3) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「海軍藍九分西裝褲」 (UNIQLO), cut type \"ankle\" (reference 5) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-76-84_77-85_78-86.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/76.png",
+   "ref/items/84.png",
+   "ref/items/77.png",
+   "ref/items/85.png",
+   "ref/items/78.png",
+   "ref/items/86.png"
+  ],
+  "panels": [
+   "f-bottom-76-84.png",
+   "f-bottom-77-85.png",
+   "f-bottom-78-86.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「燕麥色雙褶寬褲」 (GU), cut type \"pleat\" (reference 1) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「黑色 A 字短裙」 (GU), cut type \"skirt\" (reference 3) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「灰杏百褶中長裙」 (GU), cut type \"pleatSkirt\" (reference 5) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-79-87_80-84_81-85.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/79.png",
+   "ref/items/87.png",
+   "ref/items/80.png",
+   "ref/items/84.png",
+   "ref/items/81.png",
+   "ref/items/85.png"
+  ],
+  "panels": [
+   "f-bottom-79-87.png",
+   "f-bottom-80-84.png",
+   "f-bottom-81-85.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure, references 5 (bottoms) and 6 (shoes) for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「炭黑繭型牛仔褲」 (UNIQLO), cut type \"balloon\" (reference 1) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「灰藍膝下寬褲」 (UNIQLO), cut type \"culotte\" (reference 3) and shoes 「Samba OG｜白黑」 (adidas), cut type \"samba\" (reference 4, no visible logo text).\n- RIGHT figure: bottoms 「麻灰直筒運動褲」 (GU), cut type \"jog\" (reference 5) and shoes 「Chuck 70｜米白」 (Converse), cut type \"canvas\" (reference 6, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-bottom-82-86_83-87.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/82.png",
+   "ref/items/86.png",
+   "ref/items/83.png",
+   "ref/items/87.png"
+  ],
+  "panels": [
+   "f-bottom-82-86.png",
+   "f-bottom-83-87.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: references 1 (bottoms) and 2 (shoes) for the LEFT figure, references 3 (bottoms) and 4 (shoes) for the MIDDLE figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in its own bottoms and shoes:\n- LEFT figure: bottoms 「栗棕短裙褲」 (GU), cut type \"skort\" (reference 1) and shoes 「574 Core｜灰白」 (New Balance), cut type \"runner\" (reference 2, no visible logo text).\n- MIDDLE figure: bottoms 「褪藍復古喇叭牛仔褲」 (GU), cut type \"flare\" (reference 3) and shoes 「Air Force 1 ’07｜全白」 (Nike), cut type \"court\" (reference 4, no visible logo text).\nMatch each reference's colour, fabric, length, width and details (pockets, pleats, seams, wash); bottoms worn at their natural rise and full true length. On every figure tuck the grey tank top fully into the waistband so the whole waistband and front of the bottoms are visible. Only bottoms and shoes change; the tank tops stay plain grey (just tucked in). Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-open-49_50_51.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/49.png",
+   "ref/items/50.png",
+   "ref/items/51.png"
+  ],
+  "panels": [
+   "f-open-49.png",
+   "f-open-50.png",
+   "f-open-51.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure, reference 2 for the MIDDLE figure, reference 3 for the RIGHT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach):\n- LEFT figure: 「鼠尾草綠短袖工作襯衫」 (GU), cut type \"camp\", matching reference 1.\n- MIDDLE figure: 「靛青短版牛仔外套」 (GU), cut type \"work\", matching reference 2.\n- RIGHT figure: 「奶油雙袋斜紋外套」 (UNIQLO), cut type \"work\", matching reference 3.\nSleeves and hem at their true length. Only add the open outer layers: keep each figure's grey tank top, grey shorts and bare feet exactly as they are. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/sheets/full/f-open-53.png",
+  "size": [
+   1536,
+   1024
+  ],
+  "images": [
+   "raw/sheets/base-f-full.png",
+   "ref/items/53.png"
+  ],
+  "panels": [
+   "f-open-53.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/sheets/base-f-full.png (load it with view_image first so it is in context, then edit it). It shows three identical copies of one mannequin side by side. The other attached images are only flat-lay product references, in this order: reference 1 for the LEFT figure. Save the final edited PNG (1536x1024) to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: dress each figure in one outer layer worn OPEN (fully unbuttoned / unzipped, front panels hanging open at the sides so the grey tank top stays visible down the middle of the chest and stomach):\n- LEFT figure: 「煙黑工裝襯衫」 (GU), cut type \"work\", matching reference 1.\nSleeves and hem at their true length. Only add the open outer layers: keep each figure's grey tank top, grey shorts and bare feet exactly as they are. Keep EVERYTHING else identical to the input image: same 1536x1024 canvas, same three figures at the same positions and scale, same exact pose of each figure, same arm, hand, leg and foot positions, same body shape, same face, hair, expression, lighting, art style and plain white background. The three figures must stay separate; garments never cross into a neighbouring figure. Correct anatomy (five fingers per hand)."
+ }
+]

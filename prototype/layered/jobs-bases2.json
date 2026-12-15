@@ -1,0 +1,37 @@
+[
+ {
+  "out": "raw/base-f-full.png",
+  "images": [
+   "raw/base-f.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: change only the body build to a realistic plus-size build like an everyday plus-size fashion model (around BMI 29): softly rounded belly and waist, fuller upper arms and thighs, moderately wider hips, bust only slightly fuller; NOT an exaggerated hourglass, not glamour, natural and modest. Same person, same height (head top and soles at the same positions), same face and hair, same pose, same plain light-grey tank top and light-grey shorts now fitted to the new body, barefoot. Arms still hang slightly away from the torso without touching it. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-m-lean.png",
+  "images": [
+   "raw/base-m-lean.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-lean.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing shirtless with plain fitted light-grey boxer briefs (mid-thigh length), barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-f-lean.png",
+  "images": [
+   "raw/base-f-lean.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-lean.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing a plain light-grey sports bra (high neckline, full coverage) and plain light-grey boyshort briefs, barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-m-full.png",
+  "images": [
+   "raw/base-m-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing shirtless with plain fitted light-grey boxer briefs (mid-thigh length), barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-f-full.png",
+  "images": [
+   "raw/base-f-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing a plain light-grey sports bra (high neckline, full coverage) and plain light-grey boyshort briefs, barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. Correct anatomy (five fingers per hand)."
+ }
+]

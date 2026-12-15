@@ -2,3 +2,25 @@
 .DS_Store
 Thumbs.db
 test-*.png
+dist/
+dist-mirror/
+studio/studio.bundle.js
+vendor/wasm/
+
+# the owner's own photo, figure, clothes and layers (tools/me.mjs); never committed
+me/*
+!me/README.md
+
+# working files: scratch output, and the generation sources of the built-in wardrobe
+# (raw edits, split layers, garment references; the app uses the exported mirror/assets).
+# Only the six template mannequins stay: tools/me.mjs draws the owner's figure from them.
+.tmp/
+prototype/layered/layers/
+prototype/layered/ref/
+prototype/layered/raw/*
+!prototype/layered/raw/base-m-lean.png
+!prototype/layered/raw/base-m-regular.png
+!prototype/layered/raw/base-m-full.png
+!prototype/layered/raw/base-f-lean.png
+!prototype/layered/raw/base-f-regular.png
+!prototype/layered/raw/base-f-full.png

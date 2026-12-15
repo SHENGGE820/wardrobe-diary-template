@@ -1,0 +1,16 @@
+[
+ {
+  "out": "raw/under-m-full.png",
+  "images": [
+   "raw/base-m-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-m-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing shirtless with plain fitted light-grey boxer briefs (mid-thigh length), barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. BODY SHAPE MUST NOT CHANGE: this is a heavier, soft, full-figured everyday body, not an athlete. Keep the exact same body outline and widths as the input at every height (shoulders, chest, waist, belly, hips, thighs) so the underwear figure overlays the input pixel for pixel. Keep the soft rounded belly and soft waist exactly as wide as the grey top is now; no six-pack, no visible abs, no extra muscle definition, soft chest. Correct anatomy (five fingers per hand)."
+ },
+ {
+  "out": "raw/under-f-full.png",
+  "images": [
+   "raw/base-f-full.png"
+  ],
+  "prompt": "Use your image generation tool in EDIT mode on the image {DIR}/raw/base-f-full.png (load it with view_image first so it is in context, then edit it). Save the final edited PNG to {OUT}. Do not modify any other file. Reply with only the saved file path.\n\nEdit: replace the grey tank top and grey shorts so the figure is wearing a plain light-grey sports bra (high neckline, full coverage) and plain light-grey boyshort briefs, barefoot. Natural non-sexual fashion mannequin look, like a clothing-fitting base model. Skin of the torso, waist and thighs rendered in the same style and skin tone as the arms. Keep EVERYTHING else identical to the input image: same 1024x1536 canvas, same framing, scale and position, same exact pose, same arm, hand, leg and foot positions, same face, hair, expression, lighting, art style and transparent background. BODY SHAPE MUST NOT CHANGE: this is a heavier, soft, full-figured everyday body, not an athlete. Keep the exact same body outline and widths as the input at every height (shoulders, chest, waist, belly, hips, thighs) so the underwear figure overlays the input pixel for pixel. Keep the soft rounded belly and soft waist exactly as wide as the grey top is now; do not slim the waist, keep the soft belly and full hips. Correct anatomy (five fingers per hand)."
+ }
+]
