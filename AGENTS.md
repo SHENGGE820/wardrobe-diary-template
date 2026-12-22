@@ -88,4 +88,4 @@ node tools/me.mjs build
 
 - 拆層規則在 `prototype/layered/split2.mjs`，類型 `me` 讀 `me/raw/`，寫到 `me/layers/`。匯出用 `node prototype/layered/export.mjs me`，產出 `me/assets/` 和 `me/mannequins.json`。打包時 `build-mirror.mjs` 會併進去，`mirror/wardrobe-data.mjs` 會把 `me/closet.json` 接在內建 88 件後面。
 - App 端：`BodyFit.mannequinFor` 只要該系列有專屬人台，而且整套衣服都有圖層，就用專屬人台，不另外做身形變形，也不換頭。`app.tpl` 的 `withNewSeed` 會在內建單品變多時，把舊資料的自訂單品和穿搭引用往後挪。
-- 修改模板後跑 `npm run pack`、`npm test`、`npm run test:mirror`、`npm run test:fit`、`npm run test:layers`、`npm run test:face`。
+- 修改模板後跑 `npm run pack`、`npm test`、`npm run test:mirror`、`npm run test:fit`、`npm run test:layers`、`npm run test:face`、`npm run test:sizes`。

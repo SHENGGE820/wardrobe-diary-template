@@ -24,6 +24,8 @@ function outfitLayers(outfit){
 function figurePlan(outfit,body){
   const layers=outfitLayers(outfit),line=outfit.line;
   if(layers){
+    const fitted=fittedPlan(layers,line,body);
+    if(fitted)return fitted;
     const ready=type=>{const art=BodyFit.mannequins.types[type]?.[line];return !!art&&layers.every(l=>art.layers[l.name]&&mannequinArt[type]?.[line]?.[l.name]);};
     const pick=BodyFit.mannequinFor(line,body,ready);
     if(pick&&(pick.type==='me'||HeadFit.anchors[pick.index]))return {...pick,line,layers,key:line+'|'+pick.type+'|'+layers.map(l=>l.name+(l.clip?'^':'')).join(',')};
@@ -57,8 +59,16 @@ function clipToOuter(source,outer,ob,ib){
   wctx.putImageData(image,0,0);
   return work;
 }
-function figureBase(plan){
+function figureBase(plan,keepHead=false){
   if(plan.look!=null)return loadBodyImage(plan.look);
+  if(plan.fitted){
+    const key=plan.key+(keepHead?'|head':'');
+    if(!figureBaseCache.has(key)){
+      if(figureBaseCache.size>30)figureBaseCache.clear();
+      figureBaseCache.set(key,fittedBase(plan,keepHead).catch(error=>{figureBaseCache.delete(key);throw error;}));
+    }
+    return figureBaseCache.get(key);
+  }
   if(!figureBaseCache.has(plan.key)){
     if(figureBaseCache.size>30)figureBaseCache.clear();
     const boxes=BodyFit.mannequins.types[plan.type][plan.line].layers;
@@ -83,6 +93,12 @@ function figureBase(plan){
     }).catch(error=>{figureBaseCache.delete(plan.key);throw error;}));
   }
   return figureBaseCache.get(plan.key);
+}
+// Puts a finished figure on its canvas. One drawn to size already has its build, so it
+// only grows or shrinks with height; the ready-made ones are row-warped.
+function paintFigure(canvas,image,plan){
+  if(plan.fitted)BodyFit.drawWhole(canvas,image,plan.line,plan.profile);
+  else BodyFit.draw(canvas,image,plan.line,plan.index,plan.profile);
 }
 function outfitData(outfit){
   return 'data-outfit="'+outfit.a.join(',')+'" data-open="'+(outfit.open?1:0)+'" data-line="'+outfit.line+'"'+(outfit.j!=null?' data-look="'+outfit.j+'"':'');

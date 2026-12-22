@@ -100,3 +100,23 @@ dialog[data-panel=face]{padding:0;width:min(760px,95vw);overflow:hidden}
 .fit-notes{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px;font-size:13px}
 .fit-notes b{display:inline-block;min-width:5.5em}
 @media(max-width:360px){.spec-grid{grid-template-columns:1fr}}
+/* trying sizes on */
+.size-panel{margin:12px 0;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px}
+.size-body{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.size-row{display:grid;gap:5px}
+.size-row>span{font-size:14px}
+.size-chips{display:flex;flex-wrap:wrap;gap:6px}
+.size-chips button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:66px;min-height:48px;padding:4px 10px;line-height:1.25}
+.size-chips small{font-size:12px;color:inherit;opacity:.8}
+.size-chips .tight small{color:var(--accent);opacity:1}
+.size-chips .on{background:var(--primary);color:var(--primary-ink);border-color:var(--primary);opacity:1}
+.size-chips .on small{color:inherit}
+.spec-box .size-chips{margin-top:8px}
+.size-warn{margin:6px 0 0;padding:5px 10px;border-radius:9px;background:var(--surface);color:var(--accent);font-size:13px;text-align:center}
+#fit-sizes{margin:2px 0 0;font-size:13px}
+#fit-sizes:empty{display:none}
+/* on a phone the figure stays in view while sizes are tried */
+@media(max-width:760px){
+ .studio.sizing>div:first-child{position:sticky;top:8px;z-index:2}
+ .studio.sizing .person{height:clamp(170px,31svh,280px)}
+}

@@ -50,13 +50,15 @@ function mix(){
   const canWear=draft.length&&figurePlan(outfit,currentBody(db.series))?.type;
   const view=canWear&&mixView==='body'?person(outfit):flat(draft,opened);
   const toggle=canWear?'<div class="switch mix-view">'+btn('平鋪',"mixView='flat';render()",mixView==='body'?'':'on')+btn('穿上',"mixView='body';render()",mixView==='body'?'on':'')+'</div>':'';
-  return '<section class=studio><div>'+toggle+view+'</div><div>'+bar('<h2>自由配衣</h2>'+(draft.length?'<div class=row>'+btn('存成收藏','savePreset()')+btn('清空搭配','draft=[];opened=false;render()','plain')+'</div>':''))+
+  const sizes=fitPanel(outfit);
+  return '<section class="studio'+(sizes&&view.includes('<canvas')?' sizing':'')+'"><div>'+toggle+view+(mixView==='body'?fitWarning(outfit):'')+'</div><div>'+bar('<h2>自由配衣</h2>'+(draft.length?'<div class=row>'+btn('存成收藏','savePreset()')+btn('清空搭配','draft=[];opened=false;render()','plain')+'</div>':''))+
   (canOpen(main)?'<div class=switch>'+btn('扣起','opened=false;render()',opened?'':'on')+btn('敞開','opened=true;render()',opened?'on':'')+'</div>':'')+
+  sizes+
   (draft.length?'<details class=chosenItems '+(expanded?'open':'')+' ontoggle="if(this.isConnected)expanded=this.open"><summary>已選 '+draft.length+' 件</summary><div class=row>'+draft.map(i=>btn(esc(item(i).n)+' ×','choosePiece('+i+')','chip')).join('')+'</div></details>':'')+
   (sc?'<p>'+esc(sc.tip)+'</p>':'')+
   '<div class=actions><input aria-label="穿搭日期" type=date value="'+day+'" onchange="if(this.value)pick(this.value)"><button class=main onclick="wornDraft()" '+(!draft.length||day>today()||notYet.length?'disabled':'')+'>記下這套</button></div>'+
   (notYet.length?'<small class=warn>'+list(notYet)+' 尚未入櫃，僅供試搭。</small>':day>today()?'<small>當天再記錄。</small>':'')+
-  '<small style="display:block">'+(canWear&&mixView==='body'?'穿上示意依目前身形，開襟外套會疊在內搭外面。':'平鋪示意，實際下襬長度依外衣而定。')+'</small></div></section>'+
+  '<small style="display:block">'+(canWear&&mixView==='body'?(figurePlan(outfit,currentBody(db.series)).fitted?'依身高、體重和尺寸表算出來的示意圖，布料垂墜和實際試穿會有出入。':'穿上示意依目前身形，開襟外套會疊在內搭外面。'):'平鋪示意，實際下襬長度依外衣而定。')+'</small></div></section>'+
   '<div class=switch>'+['上身','內搭','下身','鞋','配件'].map((t,k)=>btn(t,'cat='+k+';render()',k===cat?'on':'')).join('')+'</div><div class=tiles>'+ids().filter(i=>inSeries(i)&&slot(i)===cat).map(i=>btn(art(i)+'<span>'+esc(item(i).n)+'</span><small>'+status(i)+'</small>','choosePiece('+i+')',draft.includes(i)?'chosen':'')).join('')+'</div>'+
   (db.saved.length?'<h3>已收藏搭配</h3><div class=saved>'+db.saved.map((p,n)=>({p,n})).filter(({p})=>p.a.every(inSeries)).map(({p,n})=>'<div class=scard><button type=button class=sopen onclick="loadPreset('+n+')">'+flat(p.a,p.open)+'<b>'+esc(p.t)+'</b><small>'+list(p.a)+'</small></button>'+btn('刪除','removePreset('+n+')','plain')+'</div>').join('')+'</div>':'')+
   '<h3>情境推薦（上班／外出／雨天）</h3><div class=closet-bar><div class=chips>'+['全部','上班','外出','雨天'].map(g=>btn(g,'scene=\''+g+'\';render()',scene===g?'on':'')).join('')+'</div></div><div class=saved>'+scenarios.map((x,n)=>({x,n})).filter(({x})=>x.line===db.series&&(scene==='全部'||x.g===scene)).map(({x,n})=>'<div class=scard><button type=button class=sopen onclick="useScene('+n+')">'+flat(x.a,x.open)+'<span class=meta-pill>'+x.g+' · '+x.s+'</span><b>'+esc(x.t)+'</b><small>'+esc(x.tip)+'</small></button></div>').join('')+'</div>'

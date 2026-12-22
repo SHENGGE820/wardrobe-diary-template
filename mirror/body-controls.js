@@ -17,18 +17,23 @@ function renderBodyCanvas(canvas,outfit,profile,face=currentFace(outfit.line)){
   canvas.bodyPaint=paint;
   return loadFigure(plan,face).then(image=>{
     if(canvas.isConnected&&canvas.bodyPaint===paint){
-      BodyFit.draw(canvas,image,plan.line,plan.index,plan.profile);
+      paintFigure(canvas,image,plan);
       canvas.dataset.painted='true';
       canvas.dataset.mannequin=plan.type||'look';
+      canvas.dataset.fitted=plan.fitted?'true':'false';
+      if(canvas.closest('.studio'))mixFigure=canvas;
     }
   });
 }
 function currentBody(line=db.series){
   return BodyFit.profileOf(db.bodies?.[line],line);
 }
+// The mixing page redraws on every choice; the last figure stays up until the next is ready.
+let mixFigure=null;
 function paintBodyFigures(){
   for(const canvas of document.querySelectorAll('canvas[data-outfit]')){
     const outfit=outfitFromCanvas(canvas);
+    if(mixFigure&&canvas.closest('.studio')&&mixFigure.dataset.line===canvas.dataset.line)canvas.getContext('2d').drawImage(mixFigure,0,0);
     renderBodyCanvas(canvas,outfit,currentBody(outfit.line)).catch(()=>{
       if(!canvas.isConnected)return;
       const holder=document.createElement('div');
@@ -49,8 +54,11 @@ function bodyNumber(key,field,value){
 }
 function openBodyEditor(){
   const line=db.series;
-  const available=showcases.map((look,index)=>({look,index})).filter(({look})=>look.line===line);
+  const available=showcases.map((look,index)=>({outfit:outfitOfLook(index),title:look.title,index})).filter(({outfit})=>outfit.line===line);
   const shown=page===0&&pool().length?pool()[idx%pool().length]:null;
+  // from the mixing page, start with the outfit being put together
+  const mixing={a:[...draft],open:opened,line,title:'目前搭配'};
+  if(page===1&&draft.length&&figurePlan(mixing,currentBody(line))?.type)available.unshift({outfit:mixing,title:mixing.title,index:-1});
   let position=Math.max(0,available.findIndex(({index})=>index===shown?.j));
   const body=currentBody(line),dialog=$('pop');
   const options=Object.entries(BodyFit.shapes).map(([value,shape])=>'<option value="'+value+'"'+(body.shape===value?' selected':'')+'>'+shape.label+'</option>').join('');
@@ -59,11 +67,11 @@ function openBodyEditor(){
     btn('取消','pop.close()')+'</div><div class=fit-content>'+
     '<div class=fit-preview><div class=fit-window><canvas id=fit-preview width=340 height='+BodyFit.canvasHeight+' role=img aria-label="身形變化預覽"></canvas>'+
     '<button type=button class=fit-prev aria-label="預覽上一套">‹</button><button type=button class=fit-next aria-label="預覽下一套">›</button></div>'+
-    '<p id=fit-look-caption></p><p id=fit-error aria-live=polite></p></div>'+
+    '<p id=fit-look-caption></p><p id=fit-sizes></p><p id=fit-error aria-live=polite></p></div>'+
     '<div class=fit-options>'+Object.entries(BodyFit.basics).map(([key,field])=>bodyNumber(key,field,body[key])).join('')+
     '<label class=fit-shape>身形<select name=shape aria-label="身形">'+options+'</select></label>'+
     '<details class=fit-details><summary>進階比例（選填）</summary><div class=fit-fields>'+
-    Object.entries(BodyFit.measurements).map(([key,field])=>bodyNumber(key,field,body[key])).join('')+'</div></details></div></div>'+
+    Object.entries(BodyFit.measurements).map(([key,field])=>bodyNumber(key,field,body[key])).join('')+'</div><small>照尺碼畫的單品只看身高、體重、胸圍、腰圍和臀圍。</small></details></div></div>'+
     '<div class=fit-actions><button type=button id=fit-reset>恢復預設</button><button class=main>套用身形</button></div></form>';
   dialog.dataset.panel='body';
   if(!dialog.open)dialog.showModal();
@@ -71,7 +79,7 @@ function openBodyEditor(){
   const form=$('fit-form'),canvas=$('fit-preview');
   const closePanel=()=>{delete dialog.dataset.panel;};
   dialog.addEventListener('close',closePanel,{once:true});
-  let frame;
+  let frame,later,last=0;
   function read(){
     const value={shape:form.elements.shape.value};
     for(const key of [...Object.keys(BodyFit.basics),...Object.keys(BodyFit.measurements)]){
@@ -86,13 +94,22 @@ function openBodyEditor(){
     frame=requestAnimationFrame(()=>{
       frame=0;
       if(!form.isConnected||!dialog.open)return;
-      const {look,index}=available[position];
+      const {outfit,title}=available[position];
       const draft=read();
-      $('fit-look-caption').textContent=look.title+' · '+draft.height+' cm · '+draft.weight+' kg';
-      canvas.setAttribute('aria-label','身形變化預覽，'+look.title+'，'+draft.height+' 公分，'+draft.weight+' 公斤');
-      renderBodyCanvas(canvas,outfitOfLook(index),draft).catch(()=>{
-        if(form.isConnected)$('fit-error').textContent='這張穿搭圖暫時無法預覽。';
-      });
+      $('fit-look-caption').textContent=title+' · '+draft.height+' cm · '+draft.weight+' kg';
+      canvas.setAttribute('aria-label','身形變化預覽，'+title+'，'+draft.height+' 公分，'+draft.weight+' 公斤');
+      const sized=outfit.a.filter(i=>fitItems[i]&&fitSize(i));
+      $('fit-sizes').textContent=!sized.length?'':fitWho(line,draft)?sized.map(i=>item(i).n+' '+(itemSpec(i).size||'自填尺寸')+'：'+fitVerdict(i,fitSize(i).cm,line,draft).tag).join('、'):rangeNote(line,draft);
+      const paint=()=>{
+        later=0;
+        if(!form.isConnected||!dialog.open)return;
+        renderBodyCanvas(canvas,available[position].outfit,read()).then(()=>{last=performance.now();}).catch(()=>{
+          if(form.isConnected)$('fit-error').textContent='這張穿搭圖暫時無法預覽。';
+        });
+      };
+      // drawing to size takes a moment, so leave the sliders room to move
+      if(!figurePlan(outfit,draft)?.fitted)paint();
+      else if(!later)later=setTimeout(paint,Math.max(0,last+120-performance.now()));
     });
   }
   for(const [css,step] of [['.fit-prev',-1],['.fit-next',1]]){

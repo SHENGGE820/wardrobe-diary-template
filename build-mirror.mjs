@@ -22,11 +22,11 @@ const mannequins=JSON.parse(await read('mirror/mannequins.json'));
 // the owner's own figure, when me/ has one (see AGENTS.md)
 const own=await read('me/mannequins.json').then(JSON.parse).catch(()=>null);
 if(own?.types?.me&&Object.keys(own.types.me).length)mannequins.types.me=own.types.me;
-const [source,mix,closet,css,mixStyle,edition,figureControls,specControls,bodyControls,faceControls,bodyFit,headFit,lookArt]=await Promise.all([
+const [source,mix,closet,css,mixStyle,edition,figureControls,fitControls,specControls,bodyControls,faceControls,specFields,bodyFit,headFit,fitEngine,lookArt]=await Promise.all([
   read('mirror/app.tpl'),read('mirror/mix.js'),read('mirror/closet.js'),
   read('mirror/closet.css'),read('mirror/mix.css'),read('mirror/edition.css'),
-  read('mirror/figure-controls.js'),read('mirror/spec-controls.js'),read('mirror/body-controls.js'),read('mirror/face-controls.js'),
-  bundle('mirror/body-fit.mjs','BodyFit'),bundle('mirror/head-fit.mjs','HeadFit'),
+  read('mirror/figure-controls.js'),read('mirror/fit-controls.js'),read('mirror/spec-controls.js'),read('mirror/body-controls.js'),read('mirror/face-controls.js'),
+  read('mirror/spec-fields.js'),bundle('mirror/body-fit.mjs','BodyFit'),bundle('mirror/head-fit.mjs','HeadFit'),bundle('mirror/fit-engine.mjs','FitEngine'),
   Promise.all(looks.map((_,index)=>webp('looks',index))),
 ]);
 const icons=Object.fromEntries((await Promise.all(items.flatMap((_,id)=>[
@@ -36,11 +36,15 @@ const icons=Object.fromEntries((await Promise.all(items.flatMap((_,id)=>[
 const mannequinArt={};
 for(const [type,lines] of Object.entries(mannequins.types))for(const [line,entry] of Object.entries(lines))
   for(const name of Object.keys(entry.layers))((mannequinArt[type]??={})[line]??={})[name]=await webp('layers/'+type+'/'+line,name);
-const data=(mannequins.types.me?'BodyFit.useOwnFigure('+JSON.stringify({me:mannequins.types.me})+');\n':'')+'const mannequinArt='+JSON.stringify(mannequinArt)+';\nconst seed='+JSON.stringify(items)+';\nconst showcases='+JSON.stringify(looks)+';\nconst rainLooks='+JSON.stringify(rainLooks)+';\nconst lookArt='+JSON.stringify(lookArt)+';\n';
-const html=source.replace('/* CATALOG */',()=>bodyFit.outputFiles[0].text+'\n'+headFit.outputFiles[0].text+'\n'+data).replace('</style>',()=>mixStyle+css+edition+'</style>')+
-  mix+'\n'+closet+'\n'+figureControls+'\n'+specControls+'\n'+bodyControls+'\n'+faceControls+'\nconst icons='+JSON.stringify(icons)+';render()</script></html>';
+// the cut pieces of the garments that are drawn to size
+const fitData=JSON.parse(await read('mirror/fit-data.json')),fitArt={};
+for(const [item,{kinds}] of Object.entries(fitData.garments))for(const [kind,{boxes}] of Object.entries(kinds))
+  for(const piece of Object.keys(boxes)){const name=item+'-'+kind+'-'+piece;fitArt[name]=await webp('fit',name);}
+const data=(mannequins.types.me?'BodyFit.useOwnFigure('+JSON.stringify({me:mannequins.types.me})+');\n':'')+'const mannequinArt='+JSON.stringify(mannequinArt)+';\nconst fitArt='+JSON.stringify(fitArt)+';\nconst seed='+JSON.stringify(items)+';\nconst showcases='+JSON.stringify(looks)+';\nconst rainLooks='+JSON.stringify(rainLooks)+';\nconst lookArt='+JSON.stringify(lookArt)+';\n';
+const html=source.replace('/* CATALOG */',()=>bodyFit.outputFiles[0].text+'\n'+headFit.outputFiles[0].text+'\n'+fitEngine.outputFiles[0].text+'\n'+specFields+'\n'+data).replace('</style>',()=>mixStyle+css+edition+'</style>')+
+  mix+'\n'+closet+'\n'+figureControls+'\n'+fitControls+'\n'+specControls+'\n'+bodyControls+'\n'+faceControls+'\nconst icons='+JSON.stringify(icons)+';render()</script></html>';
 const forbidden=/wearLogV1|DEVICE\s|CACO|小新|鳴人|轟焦凍|Palladium|豆豆鞋|SHENGGE820|chatgpt\.site/;
-if(forbidden.test(source+mix+closet+JSON.stringify(items)))throw new Error('Unexpected personal-edition marker in friend build.');
+if(forbidden.test(specFields+source+mix+closet+JSON.stringify(items)))throw new Error('Unexpected personal-edition marker in friend build.');
 new Script(html.split('<script>')[1].split('</script>')[0]);
 await mkdir(url('dist-mirror/'),{recursive:true});
 for(const [input,output] of [

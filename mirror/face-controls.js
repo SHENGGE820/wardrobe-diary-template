@@ -23,7 +23,7 @@ function faceKey(face){
 // The figure for one plan (see figure-controls.js), with the saved head in
 // place if any. A draft head (a canvas) is used directly by the editor preview.
 async function loadFigure(plan,face){
-  const base=await figureBase(plan);
+  const base=await figureBase(plan,!!face);
   // the own figure already has the owner's face
   if(!face||plan.type==='me')return base;
   const draw=head=>loadRemoval(plan.index).then(removal=>
@@ -159,7 +159,7 @@ function openFaceEditor(){
         if(!plan)throw new Error('No figure art.');
         const figure=await loadFigure(plan,head?{canvas:head.canvas,skin:head.skin,...settings()}:null);
         if(!form.isConnected)return;
-        BodyFit.draw($('face-preview'),figure,line,plan.index,plan.profile);
+        paintFigure($('face-preview'),figure,plan);
         const close=$('face-close'),cctx=close.getContext('2d'),a=HeadFit.anchors[plan.index];
         const scale=(figure.naturalWidth||figure.width)/340,eye=[(a.eyes[0][0]+a.eyes[1][0])/2,(a.eyes[0][1]+a.eyes[1][1])/2];
         const unit=Math.hypot(a.chin[0]-eye[0],a.chin[1]-eye[1]);

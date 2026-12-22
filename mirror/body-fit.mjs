@@ -145,6 +145,7 @@ function smoothSampler(points,values) {
     return mix(values[i],values[i+1],t*t*(3-2*t));
   };
 }
+export const heightScale=(line,profile)=>clamp(1+(profile.height/defaults[line].height-1)*.58,.805,1.055);
 export function warpPlan(line,index,body) {
   const profile=profileOf(body,line);
   const pose=poses[index];
@@ -154,7 +155,7 @@ export function warpPlan(line,index,body) {
   const [shoulder,chest,waist,hip,knee,ankle]=pose.y;
   const neck=shoulder-.026;
   const [shoulders,chestWidth,waistWidth,hipWidth,legWidth]=fittedWidths(line,profile);
-  const overall=clamp(1+(h-1)*.58,.805,1.055);
+  const overall=heightScale(line,profile);
   const floor=1;
   const headTop=floor-overall*originalHeight;
   const destNeck=headTop+neck*originalHeight;
@@ -179,6 +180,13 @@ export function warpPlan(line,index,body) {
     center:smoothSampler([shoulder,chest,waist,hip,knee,ankle],pose.x),
     radius:smoothSampler([neck,chest,waist,hip,knee,ankle],[.19,.24,.185,.23,.225,.27]),
   };
+}
+// The whole figure at its height, standing on the same floor.
+export function drawWhole(canvas,image,line,profile) {
+  const {width,height}=canvas,ctx=canvas.getContext('2d'),scale=heightScale(line,profile),artHeight=height*originalHeight*scale;
+  ctx.clearRect(0,0,width,height);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';
+  ctx.drawImage(image,width*(1-scale)/2,height-artHeight,width*scale,artHeight);
 }
 export function draw(canvas,image,line,index,profile) {
   const width=canvas.width,height=canvas.height,ctx=canvas.getContext('2d');

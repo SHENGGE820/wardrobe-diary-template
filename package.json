@@ -12,6 +12,7 @@
     "test:studio": "node test-studio.cjs",
     "test:mirror": "node test-mirror.cjs",
     "test:fit": "node test-body-fit.mjs && node test-body-ui.cjs",
+    "test:sizes": "node test-fit-engine.mjs && node test-fit-ui.cjs",
     "test:face": "node test-face-ui.cjs",
     "test:layers": "node test-layers-ui.cjs",
     "me": "node tools/me.mjs"
