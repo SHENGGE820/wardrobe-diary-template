@@ -1,6 +1,6 @@
 // Garments that are drawn to size. fit-engine.mjs works out the picture and the verdict
 // from height, weight and the garment's centimetres; everything here is the choosing.
-const fitRound=['pants','skirt'];
+const fitRound=['pants','pants-f','skirt'];
 // Chart numbers as people read them: bottoms are measured all the way around.
 function fitChart(i,name){
   const {key}=fitItems[i],size=FitEngine.data.garments[key].sizes[name];

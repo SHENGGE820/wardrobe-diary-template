@@ -13,10 +13,11 @@ from pathlib import Path
 here = Path(__file__).resolve().parent
 app = here.parent.parent / "mirror"
 BODY = {"m": here / "bodies-m.json", "f": here / "bodies-f.json"}
-JOBS = [("m", "figure"), ("m", "tee"), ("m", "shirt"), ("m", "jacket"), ("m", "pants"), ("f", "figure"), ("f", "shirt-f"), ("f", "skirt")]
+JOBS = [("m", "figure"), ("m", "tee"), ("m", "shirt"), ("m", "jacket"), ("m", "pants"), ("f", "figure"), ("f", "tee-f"), ("f", "shirt-f"), ("f", "pants-f"), ("f", "skirt")]
 SCALE = (662, 992)  # the app's figures are the 1024 x 1536 drawings at this size (prototype/layered/export.mjs)
 CHECKS = {"tee": [("55", "M"), ("72", "L"), ("95", "M")], "shirt": [("55", "L"), ("72", "M"), ("95", "XL")], "jacket": [("72", "M"), ("95", "L")],
-          "pants": [("55", "M"), ("72", "L"), ("95", "XL")], "shirt-f": [("48", "S"), ("57", "M"), ("66", "XL")], "skirt": [("48", "S"), ("57", "L"), ("66", "XL")]}
+          "pants": [("55", "M"), ("72", "L"), ("95", "XL")], "shirt-f": [("48", "S"), ("57", "M"), ("66", "XL")], "skirt": [("48", "S"), ("57", "L"), ("66", "XL")],
+          "tee-f": [("48", "S"), ("57", "M"), ("66", "L")], "pants-f": [("48", "M"), ("57", "S"), ("66", "XL")]}
 
 
 def worker(sex, item, tmp, checks):
@@ -86,6 +87,12 @@ def worker(sex, item, tmp, checks):
             A = g.load(spec)
             out[kind] = dict(boxes={n: save(f"tee-{kind}-{n}", A.tee * m) for n, m in A.masks.items()})
         out = dict(kinds=out, sizes=g.SIZES)
+    elif item == "tee-f":
+        for kind, spec in kinds.items():
+            A = g.add_tee(g.load(spec))
+            own = {k: v for k, v in g.TEE_F[kind].items() if k not in ("UNDER", "SIDES", "TUCK", "CUT_Y", "SEAMS")}
+            out[kind] = dict(spec=plain(dict(own, SIDE=A.SIDE, OUT=A.OUT)), boxes={n: save(f"tee-f-{kind}-{n}", A.tee * m) for n, m in A.masks.items()})
+        out = dict(kinds=out, sizes=g.SIZES)
     elif item in ("shirt", "jacket", "shirt-f"):
         import tops
         for kind, spec in kinds.items():
@@ -100,11 +107,12 @@ def worker(sex, item, tmp, checks):
             out[kind] = dict(spec=plain(sp), joined=plain(e["joined"]), hemLine=hem, edges={k: pack(v) for k, v in e.items() if k != "joined" and np.isfinite(v).any()},
                              boxes={n: save(f"{item}-{kind}-{n}", art * m) for n, m in masks.items()})
         out = dict(kinds=out, sizes=tops.ITEM["sizes"], open=tops.ITEM["open"], under=tops.ITEM["under"], cap=tops.ITEM.get("cap", 0), pale=tops.ITEM.get("pale", 0))
-    elif item == "pants":
+    elif item in ("pants", "pants-f"):
         import pants
         for kind in kinds:
             A, art, e, sp = pants.art_of(kind)
-            out[kind] = dict(spec=plain(sp), topMid=int(np.flatnonzero(art[:, int(g.CX), 3] > 0.5)[0]), edges={k: pack(v) for k, v in e.items()}, boxes={"cloth": save(f"pants-{kind}-cloth", art)})
+            out[kind] = dict(spec=plain(sp), topMid=int(np.flatnonzero(art[:, int(g.CX), 3] > 0.5)[0]), edges={k: pack(v) for k, v in e.items()},
+                             boxes={n: save(f"{item}-{kind}-{n}", art * m) for n, m in ({"cloth": 1} if item == "pants" else dict(zip(("left", "right"), pants.halves(e, sp).values()))).items()})
         out = dict(kinds=out, sizes=pants.SIZES)
     elif item == "skirt":
         import skirt
@@ -138,7 +146,7 @@ def worker(sex, item, tmp, checks):
                 seen.append(src)
                 return over(dst, src)
 
-            mod = {"tee": g, "pants": sys.modules.get("pants"), "skirt": sys.modules.get("skirt")}.get(item, sys.modules.get("tops"))
+            mod = {"tee": g, "tee-f": g, "pants-f": sys.modules.get("pants"), "pants": sys.modules.get("pants"), "skirt": sys.modules.get("skirt")}.get(item, sys.modules.get("tops"))
             g.warp_piece, g.over = watch, look
             pic, info = mod.cell(kg, size)
             g.warp_piece, g.over = warp, over
@@ -160,7 +168,7 @@ if __name__ == "__main__":
         checks.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
-        for some in (JOBS[:4], JOBS[4:]):  # four at a time
+        for some in (JOBS[:4], JOBS[4:7], JOBS[7:]):  # four at a time
             run = [subprocess.Popen([sys.executable, "-W", "ignore", "-X", "utf8", __file__, "worker", sex, item, str(tmp), *([str(checks)] if checks else [])]) for sex, item in some]
             if any([p.wait() for p in run]):
                 sys.exit("a worker failed")

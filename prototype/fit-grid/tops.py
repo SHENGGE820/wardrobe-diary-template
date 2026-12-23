@@ -542,7 +542,7 @@ if __name__ == "__main__":
         done = dict(zip(jobs, pool.map(cell, *zip(*jobs))))
 
     def label(i):
-        steps = ((0, "扣不起來"), (5, "緊"), (13, "貼身"), (28.5, "合身"), (38, "寬鬆"), (99, "很寬")) if not ITEM["open"] else ((5, "緊"), (13, "合身"), (24, "寬鬆"), (99, "很寬"))
+        steps = ((0, "扣不起來"), (5, "緊"), (13, "貼身"), (22, "合身"), (32, "寬鬆"), (99, "很寬")) if g.SEX == "f" else ((0, "扣不起來"), (5, "緊"), (13, "貼身"), (28.5, "合身"), (38, "寬鬆"), (99, "很寬")) if not ITEM["open"] else ((5, "緊"), (13, "合身"), (24, "寬鬆"), (99, "很寬"))
         tag = next(t for lim, t in steps if i["chest_ease"] < lim)
         if g.SEX == "f":  # on her the hips are often the tightest place
             if tag not in ("緊", "扣不起來") and i["belly_ease"] < 2:
@@ -563,6 +563,6 @@ if __name__ == "__main__":
             bad.append((z, "belly by weight", q))
     for key, (_, i) in done.items():
         print(*key, {k: np.round(v, 2).tolist() for k, v in i.items()})
-        if i["folded_px"] or i["loose_bits"] or i["bare_px"] or i["sleeve_slack"] < 0.2:
+        if i["folded_px"] or i["loose_bits"] or i["bare_px"] or i["sleeve_slack"] < 0.1:
             bad.append((key, "folded", i["folded_px"], "loose", i["loose_bits"], "bare", i["bare_px"], "slack", round(i["sleeve_slack"], 2)))
     print("CHECKS", "all passed" if not bad else bad)

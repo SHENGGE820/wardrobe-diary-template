@@ -113,7 +113,14 @@ async function run(){
       const s=await drawn();assert.ok(s.startsWith('true'));
       await chip(1,'XL').click();assert.notEqual(await drawn(),s);
       const spec=(await t.stored()).items[73].spec;assert.equal(spec.size,'XL');
-      // Every pairing of the six with everything else that can be worn with it gets a figure.
+      // A tee and jeans, both to size, on a body typed in; the label numbers of jeans need no rise.
+      await t.wear('f',[44,65,85]);await chip(0,'S').click();await chip(1,'M').click();
+      const slim=await drawn(),room=await t.covered();assert.ok(slim.startsWith('true'));
+      await chip(0,'XL').click();await chip(1,'XL').click();assert.notEqual(await drawn(),slim);
+      assert.ok(await t.covered()>room*1.01,'Bigger tee and jeans cover more.');
+      await t.shot('sizes-tee-jeans');
+      assert.deepEqual(Object.keys((await t.stored()).items[65].spec.chart).sort(),['hem','hip','length','thigh','waist']);
+      // Every pairing of the eight with everything else that can be worn with it gets a figure.
       const missing=await page.evaluate(()=>{
         const bad=[];
         for(const i of Object.keys(fitItems).map(Number)){

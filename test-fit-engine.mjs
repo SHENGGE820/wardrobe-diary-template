@@ -21,7 +21,7 @@ const layerOf=(sex,kind,name)=>pixels('mirror/assets/layers/'+kind+'/'+sex+'/'+n
 let cases=0,worst=0;
 for(const [item,sizes] of Object.entries(reference))for(const [name,{points,ease}] of Object.entries(sizes)){
   const [kg,...rest]=name.split('-'),size=rest.join('-'),sex=data.garments[item].line,kind=Fit.kindFor(sex,+kg);
-  const A=Fit.figure(sex,kind,item==='pants'||item==='skirt'?'bare':'worn'),body=Fit.bodyOf(sex,+kg),plan=Fit.bodyPlan(A,body);
+  const A=Fit.figure(sex,kind,Fit.isBottom(item)?'bare':'worn'),body=Fit.bodyOf(sex,+kg),plan=Fit.bodyPlan(A,body);
   const face=kind==='full'&&sex==='m'?Math.min(Math.max((kg-72)/23,0),1.3):0;
   const mine=Fit.garmentPoints(item,A,body,plan,data.garments[item].sizes[size],{face});
   assert.equal(mine.order.length,points.length,item+' '+name+' has the same pieces.');
@@ -75,10 +75,18 @@ for(const item of items){
   }
   assert.ok(Fit.person('m',{height:178,weight:72},[.045,.15,.085]).waist>a.waist*1.1,'The wider build is wider.');
   // what 17 men wore on a shop's own try-on page, as fitted lines: chest, waist and hips at 178 cm
-  for(const [kg,chest,waist,hips] of [[58,84.1,68.7,89.4],[72,93.3,79.1,95.8],[88,103.7,90.9,103.1]]){
-    const who=Fit.person('m',{height:178,weight:kg});
-    for(const [mine,theirs,name] of [[who.chest,chest,'chest'],[who.waist,waist,'waist'],[who.hips,hips,'hips']])assert.ok(Math.abs(mine-theirs)<2,kg+' kg '+name+' '+mine.toFixed(1)+' vs '+theirs);
+  // and 19 to 31 women the same way at 160 cm
+  for(const [sex,height,kg,chest,waist,hips] of [['m',178,58,84.1,68.7,89.4],['m',178,72,93.3,79.1,95.8],['m',178,88,103.7,90.9,103.1],['f',160,48,79.2,63.1,89],['f',160,57,86.3,72.3,94.5],['f',160,66,93.4,81.6,100]]){
+    const who=Fit.person(sex,{height,weight:kg});
+    for(const [mine,theirs,name] of [[who.chest,chest,'chest'],[who.waist,waist,'waist'],[who.hips,hips,'hips']])assert.ok(Math.abs(mine-theirs)<2,sex+' '+kg+' kg '+name+' '+mine.toFixed(1)+' vs '+theirs);
   }
+  // the size each of 17 women wore, from their own numbers: height, weight, chest, waist, hips, tee, jeans
+  const wore=[[148,48,80,66,90,'S','S'],[151,60,93,85,100,'L','XL'],[155,48,79,62,91,'S','S'],[156,62,90,79,100,'L','L'],[158,53,87,68,94,'M','M'],[159,55,85,71,90,'M','M'],[160,52,83,64,90,'S','S'],[161,50,80,65,88,'S','S'],[162,64,91,76,96,'L','L'],[163,56,87,77,92,'M','M'],[163,61,90,71,95,'L','L'],[163,73,98,82,101,'XL','XL'],[164,52,83,67,89,'S','S'],[165,66,88,73,100,'L','L'],[170,55,82,67,94,'M','M'],[170,76,96,83,103,'XL','XL'],[172,82,100,89,104,'XL','XL']];
+  const agree=(item,n)=>wore.filter(row=>{
+    const [height,weight,chest,waist,hips]=row,who=Fit.person('f',{height,weight,chest,waist,hips});
+    return Fit.verdict(item,who,data.garments[item].sizes[row[n]]).tag==='合身';
+  }).length;
+  assert.ok(agree('tee-f',5)>=17&&agree('pants-f',6)>=15,'Sizes real women chose are called a fit: '+agree('tee-f',5)+' '+agree('pants-f',6));
 }
 
 // 4. Whole pictures, every garment in its smallest and largest size on light, middling and
@@ -93,7 +101,7 @@ await Promise.all(['m','f'].map(async sex=>{
     for(const item of items.filter(i=>data.garments[i].line===sex)){
       const names=Object.keys(data.garments[item].sizes),art=await artOf(item,kind),area=[];
       for(const name of [names[0],names.at(-1)]){
-        const role=item==='pants'||item==='skirt'?'legs':item==='tee'?'inner':'outer',parts=[{role:'base',image:base},await plain('shoes',dress[sex].shoes)];
+        const role=Fit.isBottom(item)?'legs':item.startsWith('tee')?'inner':'outer',parts=[{role:'base',image:base},await plain('shoes',dress[sex].shoes)];
         if(role!=='legs')parts.push(await plain('legs',dress[sex].legs));
         if(role==='legs'||item==='jacket')parts.push(await plain('inner',dress[sex].top));
         parts.push({role,item,size:data.garments[item].sizes[name],art});

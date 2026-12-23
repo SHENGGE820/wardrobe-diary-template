@@ -66,7 +66,9 @@ REGULAR = dict(
     SIDE={-1: [(371, 400), (375, 450), (378, 500), (372, 540), (369, 588), (366, 636), (360, 684), (357, 737)],
           1: [(640, 400), (637, 450), (636, 500), (645, 540), (648, 588), (651, 636), (657, 684), (660, 737)]},
     COLLAR=((510, 282), (480, 276), (540, 276), (460, 262), (560, 262)), HEM_MID=733,
-    HEM=((400, 741), (455, 736), (510, 732), (565, 736), (620, 740)), HEM_BOW=1.0)
+    HEM=((400, 741), (455, 736), (510, 732), (565, 736), (620, 740)), HEM_BOW=1.0,
+    # rows: outside the trousers from here on; along the middle; where the sleeve hem can be; ends of the two seam masks. cm around the sleeve opening
+    OVER=625, MIDDLE=(345, 400, 480, 560, 640, 700), SEEK=(450, 640), SEAMS=(575, 560), CUFF=44)
 FULL = dict(
     kind="full", kg="95", ARMPIT=450, INNER=(372, 648), CROTCH=800,
     NECK_Y=238, ARMHOLE_Y=400, HEM_Y=740, CUT_Y=497,
@@ -76,11 +78,35 @@ FULL = dict(
     SIDE={-1: [(366, 400), (370, 440), (374, 468), (364, 512), (366, 545), (361, 580), (359, 615), (350, 645), (346, 685), (340, 740)],
           1: [(655, 400), (650, 440), (646, 468), (653, 512), (653, 545), (653, 580), (664, 615), (665, 645), (675, 685), (681, 740)]},
     COLLAR=((510, 277), (480, 273), (540, 273), (462, 261), (560, 261)), HEM_MID=752,
-    HEM=((400, 746), (455, 750), (510, 752), (565, 750), (620, 745)), HEM_BOW=0.5)
+    HEM=((400, 746), (455, 750), (510, 752), (565, 750), (620, 745)), HEM_BOW=0.5,
+    OVER=625, MIDDLE=(345, 400, 480, 560, 640, 700), SEEK=(450, 640), SEAMS=(575, 560), CUFF=44)
 
 if SEX == "f":  # the drawn women: regular stands for 48 kg, full for 66 kg at 160 cm
     REGULAR = dict(kind="regular", kg="48", ARMPIT=432, INNER=(408, 616), CROTCH=742, NECK_Y=250, NECK={-1: (459, 250), 1: (566, 250)}, COLLAR=((512, 272),))
     FULL = dict(kind="full", kg="66", ARMPIT=452, INNER=(404, 621), CROTCH=742, NECK_Y=244, NECK={-1: (452, 244), 1: (573, 244)}, COLLAR=((510, 272),))
+    # lativ 76521 women's cotton crew-neck tee, https://www.lativ.com.tw/product/765211610
+    SIZES = {
+        "S": dict(shoulder=36, chest=43, sleeve=16, length=58),
+        "M": dict(shoulder=37, chest=45.5, sleeve=16, length=60),
+        "L": dict(shoulder=38.5, chest=48.5, sleeve=17, length=62),
+        "XL": dict(shoulder=40, chest=51.5, sleeve=18, length=64.5),
+    }
+# Garment 44, the fitted women's tee. It is drawn close to the body, so shoulder, sleeve and sides
+# start from the drawing (DRAWN: the size it stands for) and only add what size and weight change.
+# The sides below the sleeve are read from the drawing at the rows in SIDES. BUST: how far the
+# drawn vest reaches under the arms, which the tee has to cover.
+TEE_F = dict(
+    regular=dict(DRAWN="S", BUST={-1: 402, 1: 624}, NECK_Y=250, NECK={-1: (452, 250), 1: (574, 250)}, SEAM={-1: (386, 275), 1: (638, 275)}, ARMHOLE_Y=385, HEM_Y=645, CUT_Y=418,
+                 HEM_OUT={-1: (337, 383), 1: (690, 382)}, HEM_IN={-1: (404, 408), 1: (621, 408)}, TUCK={-1: [], 1: []},
+                 UNDER={-1: [(404, 385), (404, 397), (405, 408)], 1: [(621, 385), (621, 397), (620, 408)]}, SIDES=(418, 440, 470, 500, 528, 555, 590, 620, 645),
+                 COLLAR=((513, 303), (480, 293), (546, 293), (463, 270), (563, 270)), HEM_MID=661, HEM=((420, 654), (465, 660), (512, 661), (560, 660), (606, 653)), HEM_BOW=1.0,
+                 OVER=535, MIDDLE=(340, 380, 430, 490, 550, 610), SEEK=(320, 560), SEAMS=(440, 432), CUFF=30),
+    full=dict(DRAWN="L", BUST={-1: 394, 1: 631}, NECK_Y=244, NECK={-1: (446, 244), 1: (579, 244)}, SEAM={-1: (385, 272), 1: (637, 272)}, ARMHOLE_Y=385, HEM_Y=668, CUT_Y=424,
+              HEM_OUT={-1: (319, 389), 1: (702, 389)}, HEM_IN={-1: (394, 413), 1: (629, 413)}, TUCK={-1: [], 1: []},
+              UNDER={-1: [(394, 385), (394, 400), (396, 412)], 1: [(629, 385), (629, 400), (627, 412)]}, SIDES=(423, 450, 480, 510, 540, 570, 605, 640, 668),
+              COLLAR=((512, 299), (480, 290), (546, 290), (459, 266), (567, 266)), HEM_MID=688, HEM=((410, 680), (460, 686), (512, 688), (564, 686), (615, 679)), HEM_BOW=1.0,
+              OVER=535, MIDDLE=(340, 380, 430, 490, 550, 620), SEEK=(320, 560), SEAMS=(446, 438), CUFF=33),
+)
 
 
 def runs(row):
@@ -144,6 +170,37 @@ def clean_tee(kind):
     return np.clip(t, 0, 1).astype(np.float32)
 
 
+def clean_tee_f(kind):
+    """The same for garment 44: only its largest piece, without skin, with a smooth outline."""
+    t = rgba(layers / kind / "f" / "44.png")
+    col = t[..., :3] / np.maximum(t[..., 3:], 1e-3)
+    skin = (col[..., 0] - col[..., 2] > 0.17) & ((yy < 330) | (np.abs(xx - CX) > 95))
+    a = ((t[..., 3] > 0.5) & ~skin).astype(np.uint8)
+    a = cv2.morphologyEx(a, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    _, lab, st, _ = cv2.connectedComponentsWithStats(a)
+    a = (lab == 1 + np.argmax(st[1:, 4])).astype(np.uint8)
+    n, holes, st, _ = cv2.connectedComponentsWithStats(1 - a, connectivity=4)
+    a[np.isin(holes, [i for i in range(1, n) if st[i, 4] < 300])] = 1
+    spec, joint = TEE_F[kind], np.zeros((H, W), bool)
+    for side in (-1, 1):  # straight sleeve hems, and no slit between sleeve and body above them
+        (ox, oy), (ix, iy) = spec["HEM_OUT"][side], spec["HEM_IN"][side]
+        near, line = np.abs(xx - (ox + ix) / 2) <= abs(ix - ox) / 2 + 8, oy + (yy - yy) + (xx - ox) * (iy - oy) / (ix - ox)
+        a[near & (yy > line) & (yy < line + 60) & (side * (xx - ix) > 0)] = 0
+        a[(np.abs(xx - (ox + ix) / 2) <= abs(ix - ox) / 2 - 3) & (yy <= line) & (yy > line - 12)] = 1
+        shut = cv2.morphologyEx(a, cv2.MORPH_CLOSE, np.ones((1, 25), np.uint8))
+        slit = (np.abs(xx - ix) < 16) & (yy > iy - 50) & (yy <= iy)
+        a[slit] = shut[slit]
+        joint |= (np.abs(xx - ix) < 5) & (yy > iy - 30) & (yy <= iy + 2)
+        end = next(q for q in runs(a[iy + 16] > 0) if q[0] < CX < q[1])[side > 0]
+        a[(yy > iy) & (yy < iy + 16) & (side * (xx - (ix + (end - ix) * (yy - iy) / 16)) > 0) & (np.abs(xx - ix) < 30)] = 0
+    blur = lambda v, k: cv2.GaussianBlur(v, (0, 0), k)
+    inner = cv2.erode(a & (t[..., 3] > 0.9) & ~skin & ~joint, np.ones((5, 5), np.uint8)).astype(np.float32)[..., None]
+    near, wide = blur(np.dstack([col * inner, inner]), 2.2), blur(np.dstack([col * inner, inner]), 7)
+    rim = np.where(near[..., 3:] > 0.03, near[..., :3] / np.maximum(near[..., 3:], 1e-3), wide[..., :3] / np.maximum(wide[..., 3:], 1e-3))
+    soft = np.clip((blur(a.astype(np.float32), 2.0) - 0.5) * 2.6 + 0.5, 0, 1)[..., None]
+    return np.dstack([np.clip(np.where(inner > 0, col, rim), 0, 1) * soft, soft]).astype(np.float32)
+
+
 def load(spec, wear=("shoe40", "22") if SEX == "m" else ("shoe85", "65")):
     A = SimpleNamespace(**spec)
     base = rgba(raw / f"base-{SEX}-{A.kind}.png")
@@ -160,7 +217,7 @@ def load(spec, wear=("shoe40", "22") if SEX == "m" else ("shoe85", "65")):
         if SEX == "f":  # these layers trail hair-thin scraps of the leg's outline
             worn *= cv2.morphologyEx((worn[..., 3] > 0.3).astype(np.uint8), cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))[..., None]
         A.figure = over(A.figure, worn)
-    A.tee = clean_tee(A.kind) if SEX == "m" else None
+    A.tee = clean_tee(A.kind) if SEX == "m" else None  # hers: add_tee
     src = {k: np.full(H, np.nan) for k in ("oL", "iL", "tL", "tR", "iR", "oR", "nL", "nR", "bL", "bR")}
     fig_solid = A.figure[..., 3] > 0.4
     arm = lambda q, y: y < 900 and not PLACE["ARM"][0] <= (q[0] + q[1]) / 2 <= PLACE["ARM"][1]
@@ -193,6 +250,26 @@ def load(spec, wear=("shoe40", "22") if SEX == "m" else ("shoe85", "65")):
     for k in ("nL", "nR"):
         A.src[k][: A.CROTCH + 1] = CX
     A.masks = piece_masks(A) if SEX == "m" else None
+    return A
+
+
+def add_tee(A):
+    """Garment 44 on the drawn woman."""
+    A.__dict__.update(TEE_F[A.kind])
+    A.tee = clean_tee_f(A.kind)
+    solid = A.tee[..., 3] > 0.5
+    side = {-1: list(A.UNDER[-1]), 1: list(A.UNDER[1])}
+    ends = {y: next(q for q in runs(solid[y]) if q[0] < CX < q[1]) for y in range(A.SIDES[0] - 6, A.SIDES[-1] + 1)}
+    for y in A.SIDES:
+        near = [ends[r] for r in range(y - 6, min(y + 7, A.SIDES[-1] + 1))]
+        side[-1].append((float(np.median([q[0] for q in near])), y))
+        side[1].append((float(np.median([q[1] for q in near])), y))
+    A.SIDE, A.OUT = side, {-1: [], 1: []}
+    for k in (-1, 1):  # the outer edge of the sleeve between shoulder and hem
+        for y in np.linspace(A.SEAM[k][1], A.HEM_OUT[k][1], 6)[1:-1].astype(int):
+            on = np.flatnonzero(solid[y])
+            A.OUT[k].append((float(on[0 if k < 0 else -1]), int(y)))
+    A.masks = piece_masks(A)
     return A
 
 
@@ -374,7 +451,9 @@ def tee_points(A, kg, plan, size):
     trunk_round, front = table(kg, "trunk", 3), table(kg, "trunk", 4)
     width72 = table(A.kg, "trunk", 1)
     rt = ratio(A, kg, "trunk")
-    grow = s["chest"] / SIZES["M"]["chest"]
+    drawn = getattr(A, "DRAWN", None)  # the size a close-fitting drawing stands for
+    ref = SIZES[drawn or "M"]
+    grow = s["chest"] / ref["chest"]
     # length: the tee hangs from the neck point; chest and belly use some of it up
     z = np.arange(z_of(A, A.NECK_Y), 70, -1.0)
     prof = np.maximum.accumulate(front(z))
@@ -392,7 +471,14 @@ def tee_points(A, kg, plan, size):
         r = int(np.clip(y, A.ARMPIT + 6, y_of(A, low)))
         key = "bL" if side < 0 else "bR"
         px = (A.src["bR"][r] - A.src["bL"][r]) / float(width72(z_of(A, r)))
-        return CX + (A.src[key][r] - CX) * float(rt(zc)) + side * standout(ease) * px, ease
+        off = standout(ease)
+        if drawn:
+            # the gap drawn at this height, wider or narrower by what the ease differs from the drawn size on the drawn body
+            q = float(np.clip(y, A.SIDE[side][0][1], A.HEM_Y))
+            own = np.interp(q, [p[1] for p in A.SIDE[side]], [p[0] for p in A.SIDE[side]])
+            drawn_ease = 2 * ref["chest"] - float(table(A.kg, "trunk", 3)(zc))
+            off = max(side * (own - A.src[key][int(q)]) / px + off - standout(drawn_ease), 0.35)
+        return CX + (A.src[key][r] - CX) * float(rt(zc)) + side * off * px, ease
 
     corner = {}
     for side in (-1, 1):
@@ -400,11 +486,13 @@ def tee_points(A, kg, plan, size):
         # shoulder line and seam slide along the body's own outline
         path = outline(A, side)
         new = warp_points(A, plan, path)
-        new = np.c_[gaussian_filter1d(new[:, 0], 3), new[:, 1]] + [side * 5, -3]
+        new = np.c_[gaussian_filter1d(new[:, 0], 3), new[:, 1]] + ([side * 1.5, -1.5] if drawn else [side * 5, -3])
         mid = abs(A.NECK[side][0] - CX)
         k0, k1 = path_pos(path, np.array(A.NECK[side])), path_pos(path, np.array(A.SEAM[side]))
         n0 = path_pos(new, warp_points(A, plan, [A.NECK[side]])[0])
         seam_at = s["shoulder"] / 2 * A.V - mid
+        if drawn:
+            seam_at = path_pos(new, warp_points(A, plan, [A.SEAM[side]])[0]) - n0 + (s["shoulder"] - ref["shoulder"]) / 2 * A.V
         for f in (0, 0.12, 0.3, 0.5, 0.7, 0.85, 1):
             S.append(along(path, k0 + (k1 - k0) * f))
             D.append(along(new, n0 + (seam_at - n0) * f))
@@ -416,11 +504,18 @@ def tee_points(A, kg, plan, size):
             ty = armhole + (hem - armhole) * f
             tx, ease = edge_at(ty, side)
             eases.append(ease)
-            if (x, y) in A.SIDE[side][:3]:  # tucked behind the sleeve, held in the way it is drawn
+            if (x, y) in A.SIDE[side][:3] and not drawn:  # tucked behind the sleeve, held in the way it is drawn
                 inner = CX + (x - CX) * float(rt(z_of(A, A.ARMPIT + 6)))
                 tx = side * min(side * tx, side * inner + max(ease - 19, 0) * 0.45)
-            if ty > 625:  # always outside the trousers
-                tx = side * max(side * tx, side * plan[t][int(min(ty, H - 1))] + 4 + standout(ease) * A.V * 0.8)
+            if drawn and ty < A.ARMPIT + 5:
+                bust = CX + (A.BUST[side] - CX) * float(rt(z_of(A, A.ARMPIT + 6)))
+                tx = side * max(side * tx, side * np.interp(ty, [A.ARMPIT - 30, A.ARMPIT + 5], [bust, tx]))
+            if drawn and ty > A.OVER:  # a tight hem follows the legs in, a loose one falls straight
+                leg = max(side * plan[t][int(min(ty, H - 1)):int(min(ty, H - 1)) + 36]) + 4  # a waistband may start just below
+                part = float(np.clip((0.59 * H_CM - z_of(A, ty)) / (0.045 * H_CM), 0, 1)) * (1 - float(np.clip((ease + 16) / 28, 0.3, 1)))
+                tx = side * (leg + (side * tx - leg) * (1 - part))
+            if ty > A.OVER:  # always outside the trousers
+                tx = side * max(side * tx, leg if drawn else side * plan[t][int(min(ty, H - 1))] + 4 + standout(ease) * A.V * 0.8)
             S.append((x, y))
             D.append((tx, ty))
             if y == A.HEM_Y:
@@ -441,26 +536,33 @@ def tee_points(A, kg, plan, size):
         # sleeve: length from the seam, opening from its own ease around the arm
         o, i = np.array(A.HEM_OUT[side], float), np.array(A.HEM_IN[side], float)
         tilt = (i - o) / np.hypot(*(i - o))
+        reach = s["sleeve"] * A.V if not drawn else np.hypot(*(o - a0)) + (s["sleeve"] - ref["sleeve"]) * A.V
         keyo, keyi = ("oL", "iL") if side < 0 else ("oR", "iR")
         best = None
-        for y in np.arange(450, 640, 1.0):
+        for y in np.arange(*A.SEEK, 1.0):
             r = int(y)
             u = np.interp(r, ARM_ROWS, [0.15, 1.0, 1.95])
             arm_px = abs(plan[keyo][r] - plan[keyi][r])
             px = abs(A.src[keyo][r] - A.src[keyi][r]) / table(A.kg, "arm", 1)(u)
-            ease = SLEEVE_ROUND_M * grow - table(kg, "arm", 2)(u)
+            ease = A.CUFF * grow - table(kg, "arm", 2)(u)
             opening = arm_px + max(ease / np.pi, 0.5) * px
             c = np.array([(plan[keyo][r] + plan[keyi][r]) / 2 + side * 0.09 * opening, y])
             p, q = c - tilt * opening / 2, c + tilt * opening / 2
-            miss = abs(np.hypot(*(p - seam)) - s["sleeve"] * A.V)
+            miss = abs(np.hypot(*(p - seam)) - reach)
             if best is None or miss < best[0]:
                 best = (miss, p, q, ease, opening / A.V)
         _, p, q, info["sleeve_ease"], info["opening"] = best
         info["sleeve_miss"] = best[0] / A.V
         Ss, Ds = [a0, a0 + (a1 - a0) * 0.33, a0 + (a1 - a0) * 0.66, a1], [seam, seam + (pit - seam) * 0.33, seam + (pit - seam) * 0.66, pit]
-        for f in (0.33, 0.66, 1):  # outer edge, straight fall as drawn
+        for f in (0.33, 0.66, 1) if not drawn else ():  # outer edge, straight fall as drawn
             Ss.append(a0 + (o - a0) * f)
             Ds.append(seam + (p - seam) * f)
+        for u in (*A.OUT[side], o) if drawn else ():  # a close sleeve: along the drawn edge, never inside the arm
+            f = (u[1] - a0[1]) / (o[1] - a0[1])
+            d = np.array(u) + (seam - a0) * (1 - f) + (p - o) * f
+            d[0] = side * max(side * d[0], side * np.interp(d[1], new[:, 1], new[:, 0]) + 1)
+            Ss.append(np.array(u, float))
+            Ds.append(d if f < 1 else p)
         for f in (0.33, 0.66, 1):  # inner edge
             Ss.append(a1 + (i - a1) * f)
             Ds.append(pit + (q - pit) * f)
@@ -474,7 +576,7 @@ def tee_points(A, kg, plan, size):
         S.append((x, y))
         D.append(warp_points(A, plan, [(x, y)])[0])
     top = A.COLLAR[0][1]
-    for y in (345, 400, 480, 560, 640, 700):
+    for y in A.MIDDLE:
         S.append((CX, y))
         D.append((CX, top + (hem + (A.HEM_MID - A.HEM_Y) * A.HEM_BOW - top) * (y - top) / (A.HEM_MID - top)))
     for x, y in A.HEM:
@@ -490,7 +592,7 @@ def piece_masks(A):
     both = np.zeros((H, W), np.uint8)
     for side in (-1, 1):
         far = 200 if side < 0 else 824
-        poly = [A.SEAM[side], *A.SIDE[side][:3], *A.TUCK[side], A.HEM_IN[side], (A.HEM_IN[side][0], 560), (far, 560), (far, A.SEAM[side][1] - 10), (A.SEAM[side][0] + side * 4, A.SEAM[side][1] - 10)]
+        poly = [A.SEAM[side], *A.SIDE[side][:3], *A.TUCK[side], A.HEM_IN[side], (A.HEM_IN[side][0], A.SEAMS[1]), (far, A.SEAMS[1]), (far, A.SEAM[side][1] - 10), (A.SEAM[side][0] + side * 4, A.SEAM[side][1] - 10)]
         m = np.zeros((H, W), np.uint8)
         cv2.fillPoly(m, [np.int32(poly)], 1)
         both |= m
@@ -498,13 +600,10 @@ def piece_masks(A):
     under = cv2.dilate(1 - both, np.ones((9, 9), np.uint8))
     under[A.CUT_Y:] = np.minimum(under[A.CUT_Y:], 1 - both[A.CUT_Y:])
     lx, rx = (np.interp(np.arange(H), [p[1] for p in A.SIDE[k]], [p[0] for p in A.SIDE[k]]) for k in (-1, 1))
-    band = (yy > A.CUT_Y) & (yy < 575) & ((xx < lx[:, None] - 1) | (xx > rx[:, None] + 1))
+    band = (yy > A.CUT_Y) & (yy < A.SEAMS[0]) & ((xx < lx[:, None] - 1) | (xx > rx[:, None] + 1))
     under[band] = 0
     res["body"] = under
     return {k: cv2.GaussianBlur(v.astype(np.float32), (0, 0), 0.8)[..., None] for k, v in res.items()}
-
-
-SLEEVE_ROUND_M = 44  # cm around the drawn sleeve opening (the chart has no A.figure for it)
 
 
 def shaded_art(A, ease):
@@ -513,7 +612,7 @@ def shaded_art(A, ease):
     col = A.tee[..., :3] / a
     blur = lambda v, k: cv2.GaussianBlur(v, (0, 0), k)
     low = blur(A.tee[..., :3], 22) / (blur(A.tee[..., 3], 22)[..., None] + 1e-3)
-    gain = float(np.interp(ease, [0, 12, 28, 50], [0.45, 0.75, 1.0, 1.35]))
+    gain = float(np.interp(ease, *(([0, 12, 28, 50], [0.45, 0.75, 1.0, 1.35]) if SEX == "m" else ([-6, 5, 16, 30], [0.8, 1.0, 1.05, 1.15]))))
     return np.dstack([np.clip(low + (col - low) * gain, 0, 1) * A.tee[..., 3:], A.tee[..., 3]]).astype(np.float32)
 
 
@@ -548,11 +647,12 @@ def warp_tee(A, pieces, ease):
 ART = {}
 
 
-def art_for(kg):
-    spec = FULL if float(kg) > PLACE["HEAVY"] else REGULAR
-    if spec["kind"] not in ART:
-        ART[spec["kind"]] = load(spec)
-    return ART[spec["kind"]]
+def art_for(kg, tee=False):
+    """The drawn figure nearest to this weight; tee: with her tee's own seams (his are part of the figure)."""
+    spec, tee = FULL if float(kg) > PLACE["HEAVY"] else REGULAR, tee and SEX == "f"
+    if (spec["kind"], tee) not in ART:
+        ART[spec["kind"], tee] = add_tee(load(spec)) if tee else load(spec)
+    return ART[spec["kind"], tee]
 
 
 def belly_and_pull(A, art, plan, kg, info, buttons=()):
@@ -629,16 +729,17 @@ def belly_and_pull(A, art, plan, kg, info, buttons=()):
 
 
 def cell(kg, size):
-    A = art_for(kg)
+    A = art_for(kg, tee=True)
     plan = body_plan(A, kg)
     pic = warp_body(A, plan)
-    if A.kind == "full":
+    if A.kind == "full" and SEX == "m":
         pic = round_face(pic, float(np.clip((float(kg) - 72) / 23, 0, 1.3)))
     if size:
         pieces, info = tee_points(A, kg, plan, size)
         art, info["min_det"], info["folded_px"] = warp_tee(A, pieces, info["chest_ease"])
-        art, more = belly_and_pull(A, art, plan, kg, info)
-        info.update(more)
+        if SEX == "m":  # her tee is drawn with the folds of a close fit
+            art, more = belly_and_pull(A, art, plan, kg, info)
+            info.update(more)
         # soft shadow of the cloth on arms and trousers
         a = art[..., 3] > 0.5
         n, _, st, _ = cv2.connectedComponentsWithStats(a.astype(np.uint8))
@@ -657,13 +758,13 @@ def cell(kg, size):
 
 if __name__ == "__main__":
     font = lambda n: ImageFont.truetype("C:/Windows/Fonts/msjhbd.ttc", n)
-    x0, x1, s = 190, 832, 0.8
+    x0, x1, s = (190, 832, 0.8) if SEX == "m" else (215, 807, 0.8)
     show = 1150  # down to the shins: the tee is what is being compared
     cw, ch, gap = int((x1 - x0) * s), int(show * s), 58
     left, top = 150, 120
-    sheet = Image.new("RGB", (left + cw * 3 + 20, top + (ch + gap) * len(WEIGHTS)), PAPER)
+    sheet = Image.new("RGB", (left + cw * len(SIZES) + 20, top + (ch + gap) * len(WEIGHTS)), PAPER)
     d = ImageDraw.Draw(sheet)
-    d.text((24, 22), f"同一位 {H_CM:.0f} cm 男生 × 同一件寬版短T", font=font(34), fill=(50, 44, 40))
+    d.text((24, 22), f"同一位 {H_CM:.0f} cm " + ("男生 × 同一件寬版短T" if SEX == "m" else "女生 × 同一件合身圓領T"), font=font(34), fill=(50, 44, 40))
     for c, size in enumerate(SIZES):
         q = SIZES[size]
         d.text((left + cw * c + cw / 2, top - 22), f"{size}　胸寬 {q['chest']}・衣長 {q['length']}", font=font(27), fill=(90, 78, 68), anchor="mm")
@@ -678,8 +779,8 @@ if __name__ == "__main__":
             if len(sys.argv) > 3:
                 full.crop((x0, 0, x1, H)).save(Path(sys.argv[3]) / f"cell-{kg}-{size}.png")
             sheet.paste(full.crop((x0, 0, x1, show)).resize((cw, ch), Image.LANCZOS), (left + cw * c, top + (ch + gap) * r))
-            tag = next(t for lim, t in ((5, "緊"), (13, "合身"), (24, "寬鬆"), (99, "很寬")) if info["chest_ease"] < lim)
-            d.text((left + cw * c + cw / 2, top + (ch + gap) * r + ch + 24), f"胸圍多 {info['chest_ease']:.0f} cm・{tag}", font=font(27), fill=(150, 82, 48) if tag == "緊" else (90, 78, 68), anchor="mm")
+            tag = next(t for lim, t in (((5, "緊"), (13, "合身"), (24, "寬鬆"), (99, "很寬")) if SEX == "m" else ((2.5, "緊"), (10, "合身"), (18, "寬鬆"), (99, "很寬"))) if info["chest_ease"] < lim)
+            d.text((left + cw * c + cw / 2, top + (ch + gap) * r + ch + 24), f"胸圍多 {round(info['chest_ease'])} cm・{tag}", font=font(27), fill=(150, 82, 48) if tag == "緊" else (90, 78, 68), anchor="mm")
             print(kg, size, {k: np.round(v, 2).tolist() for k, v in info.items()})
     sheet.save(out)
     # checks: bigger size must be longer and wider, heavier body must not look narrower
@@ -687,11 +788,12 @@ if __name__ == "__main__":
     for kg in WEIGHTS:
         q = [done[kg, z][1] for z in SIZES]
         for k in ("bottom", "belly_px", "hem_px"):
-            if not q[0][k] < q[1][k] < q[2][k]:
+            if not all(a[k] < b[k] or a["belly_ease"] < 0 and k != "bottom" and a[k] <= b[k] + 1 for a, b in zip(q, q[1:])):  # cloth stretched over the hips takes their width
                 bad.append((kg, k, [x[k] for x in q]))
     for z in SIZES:
         q = [done[kg, z][1] for kg in WEIGHTS]
-        if not q[0]["belly_px"] <= q[1]["belly_px"] <= q[2]["belly_px"]:
+        slack = 3 if SEX == "f" else 0  # one size of a loose tee is as wide on each of them
+        if not (q[0]["belly_px"] <= q[1]["belly_px"] + slack and q[1]["belly_px"] <= q[2]["belly_px"] + slack):
             bad.append((z, "belly by weight", [x["belly_px"] for x in q]))
     for key, (_, i) in done.items():
         if i["folded_px"] or i["loose_bits"] or i["hem_px"] < i["trousers_px"] or i["sleeve_miss"] > 0.3:

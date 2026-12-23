@@ -198,32 +198,44 @@ function shoulder(A,plan,side,last,lift){
 // A side edge at x, moved out towards the straight line it would hang in, the more the looser.
 const hang=(x,line,loose,side)=>side*Math.max(side*x,side*(x+(line-x)*.8*clamp(loose/18,0,1)));
 
-// ---- short-sleeved tee ----------------------------------------------------
-const SLEEVE_ROUND=44;
-function teePoints(A,body,plan,s,under){
-  const CX=A.place.CX,ref=refBody(A),rt=ratio(body,ref,'trunk'),M=data.garments.tee.sizes.M,V=A.V;
+// ---- short-sleeved tees ---------------------------------------------------
+// His is drawn loose and set out from the size chart. Hers is drawn close to the body: it starts
+// from the drawing (DRAWN: the size it stands for) and only adds what size and body change.
+function teePoints(item,figure,body,plan,s,under){
+  const G=data.garments[item],A=Object.assign(Object.create(figure),G.kinds[figure.kind].spec),drawn=A.DRAWN;
+  const CX=A.place.CX,ref=refBody(A),rt=ratio(body,ref,'trunk'),M=G.sizes[drawn||'M'],V=A.V;
   const round=2*s.chest,grow=s.chest/M.chest,hem=hemRow(A,body,s.length,0,70),low=.5*A.HCM;
   const armhole=A.NECK_Y+(A.ARMHOLE_Y-A.NECK_Y)*(1+(grow-1)*1.6),info={hem},pieces={},S=[],D=[],corner={};
   const edgeAt=(y,side)=>{
     const zc=Math.max(zOf(A,y),low),ease=round-body.roundAt(zc),r=Math.trunc(clamp(y,A.ARMPIT+6,yOf(A,low)));
-    const px=(A.src.bR[r]-A.src.bL[r])/ref.widthAt(zOf(A,r));
-    return [CX+(A.src[side<0?'bL':'bR'][r]-CX)*rt(zc)+side*standout(ease)*px,ease];
+    const px=(A.src.bR[r]-A.src.bL[r])/ref.widthAt(zOf(A,r)),line=A.src[side<0?'bL':'bR'];
+    let off=standout(ease);
+    if(drawn){
+      const own=A.SIDE[side],q=clamp(y,own[0][1],A.HEM_Y),x=interp(q,own.map(p=>p[1]),own.map(p=>p[0]));
+      off=Math.max(side*(x-line[Math.trunc(q)])/px+off-standout(2*M.chest-ref.roundAt(zc)),.35);
+    }
+    return [CX+(line[r]-CX)*rt(zc)+side*off*px,ease];
   };
   for(const side of [-1,1]){
-    const t=side<0?'tL':'tR',{path,seg,fresh,freshSeg}=shoulder(A,plan,side,640,[side*5,-3]);
+    const t=side<0?'tL':'tR',{path,seg,fresh,freshSeg}=shoulder(A,plan,side,640,drawn?[side*1.5,-1.5]:[side*5,-3]);
     const mid=Math.abs(A.NECK[side][0]-CX),k0=pathPos(path,seg,A.NECK[side]),k1=pathPos(path,seg,A.SEAM[side]);
-    const n0=pathPos(fresh,freshSeg,warpPoint(A,plan,A.NECK[side])),seamAt=s.shoulder/2*V-mid;
+    const n0=pathPos(fresh,freshSeg,warpPoint(A,plan,A.NECK[side])),seamAt=drawn?pathPos(fresh,freshSeg,warpPoint(A,plan,A.SEAM[side]))-n0+(s.shoulder-M.shoulder)/2*V:s.shoulder/2*V-mid;
     for(const f of [0,.12,.3,.5,.7,.85,1]){S.push(along(path,seg,k0+(k1-k0)*f));D.push(along(fresh,freshSeg,n0+(seamAt-n0)*f));}
     const seam=D.at(-1),eases=[],first=D.length;
     A.SIDE[side].forEach(([x,y],n)=>{
       const ty=armhole+(hem-armhole)*(y-A.ARMHOLE_Y)/(A.HEM_Y-A.ARMHOLE_Y);
       let [tx,ease]=edgeAt(ty,side);
       eases.push(ease);
-      if(n<3){
-        const inner=CX+(x-CX)*rt(zOf(A,A.ARMPIT+6));
-        tx=side*Math.min(side*tx,side*inner+Math.max(ease-19,0)*.45);
+      const narrow=rt(zOf(A,A.ARMPIT+6)),row=Math.trunc(Math.min(ty,H-1));
+      let leg=side*under[t][row]+4;
+      if(drawn)for(let r=row;r<row+36&&r<H;r++)leg=Math.max(leg,side*under[t][r]+4); // a waistband may start just below
+      if(n<3&&!drawn)tx=side*Math.min(side*tx,side*(CX+(x-CX)*narrow)+Math.max(ease-19,0)*.45);
+      if(drawn&&ty<A.ARMPIT+5)tx=side*Math.max(side*tx,side*interp(ty,[A.ARMPIT-30,A.ARMPIT+5],[CX+(A.BUST[side]-CX)*narrow,tx]));
+      if(drawn&&ty>A.OVER){ // a tight hem follows the legs in, a loose one falls straight
+        const part=clamp((.59*A.HCM-zOf(A,ty))/(.045*A.HCM),0,1)*(1-clamp((ease+16)/28,.3,1));
+        tx=side*(leg+(side*tx-leg)*(1-part));
       }
-      if(ty>625)tx=side*Math.max(side*tx,side*under[t][Math.trunc(Math.min(ty,H-1))]+4+standout(ease)*V*.8);
+      if(ty>A.OVER)tx=side*Math.max(side*tx,leg+(drawn?0:standout(ease)*V*.8));
       S.push([x,y]);D.push([tx,ty]);
       if(y===A.HEM_Y)corner[side]=tx;
     });
@@ -235,26 +247,33 @@ function teePoints(A,body,plan,s,under){
     const a0=A.SEAM[side],a1=A.SIDE[side][0];
     for(const f of [.33,.66]){S.push(mix(a0,a1,f));D.push(mix(seam,pit,f));}
     const o=A.HEM_OUT[side],i=A.HEM_IN[side],across=Math.hypot(i[0]-o[0],i[1]-o[1]),tilt=[(i[0]-o[0])/across,(i[1]-o[1])/across];
-    const [keyO,keyI]=side<0?['oL','iL']:['oR','iR'];
+    const [keyO,keyI]=side<0?['oL','iL']:['oR','iR'],reach=drawn?Math.hypot(o[0]-a0[0],o[1]-a0[1])+(s.sleeve-M.sleeve)*V:s.sleeve*V;
     let best=null;
-    for(let y=450;y<640;y++){
+    for(let y=A.SEEK[0];y<A.SEEK[1];y++){
       const u=interp(y,[A.place.SHOULDER,A.place.ELBOW,A.place.WRIST],[.15,1,1.95]);
       const arm=Math.abs(plan[keyO][y]-plan[keyI][y]),px=Math.abs(A.src[keyO][y]-A.src[keyI][y])/ref.armWidthAt(u);
-      const opening=arm+Math.max((SLEEVE_ROUND*grow-body.armRoundAt(u))/Math.PI,.5)*px;
+      const opening=arm+Math.max((A.CUFF*grow-body.armRoundAt(u))/Math.PI,.5)*px;
       const c=[(plan[keyO][y]+plan[keyI][y])/2+side*.09*opening,y];
       const p=[c[0]-tilt[0]*opening/2,c[1]-tilt[1]*opening/2],q=[c[0]+tilt[0]*opening/2,c[1]+tilt[1]*opening/2];
-      const miss=Math.abs(Math.hypot(p[0]-seam[0],p[1]-seam[1])-s.sleeve*V);
+      const miss=Math.abs(Math.hypot(p[0]-seam[0],p[1]-seam[1])-reach);
       if(!best||miss<best.miss)best={miss,p,q};
     }
     const {p,q}=best,Ss=[a0,mix(a0,a1,.33),mix(a0,a1,.66),a1],Ds=[seam,mix(seam,pit,.33),mix(seam,pit,.66),pit];
-    for(const f of [.33,.66,1]){Ss.push(mix(a0,o,f));Ds.push(mix(seam,p,f));}
+    if(!drawn)for(const f of [.33,.66,1]){Ss.push(mix(a0,o,f));Ds.push(mix(seam,p,f));}
+    else{ // a close sleeve: along the drawn edge, never inside the arm
+      for(const u of A.OUT[side]){
+        const f=(u[1]-a0[1])/(o[1]-a0[1]),y=u[1]+(seam[1]-a0[1])*(1-f)+(p[1]-o[1])*f,x=u[0]+(seam[0]-a0[0])*(1-f)+(p[0]-o[0])*f;
+        Ss.push(u);Ds.push([side*Math.max(side*x,side*interp(y,fresh.map(q=>q[1]),fresh.map(q=>q[0]))+1),y]);
+      }
+      Ss.push(o);Ds.push(p);
+    }
     for(const f of [.33,.66,1]){Ss.push(mix(a1,i,f));Ds.push(mix(pit,q,f));}
     for(const f of [.33,.66]){Ss.push(mix(o,i,f));Ds.push(mix(p,q,f));}
     pieces['sleeve'+side]=[Ss,Ds];
   }
   for(const p of A.COLLAR){S.push(p);D.push(warpPoint(A,plan,p));}
   const top=A.COLLAR[0][1],drop=hem+(A.HEM_MID-A.HEM_Y)*A.HEM_BOW-top;
-  for(const y of [345,400,480,560,640,700]){S.push([CX,y]);D.push([CX,top+drop*(y-top)/(A.HEM_MID-top)]);}
+  for(const y of A.MIDDLE){S.push([CX,y]);D.push([CX,top+drop*(y-top)/(A.HEM_MID-top)]);}
   for(const [x,y] of A.HEM){
     S.push([x,y]);
     D.push([interp(x,[A.SIDE[-1].at(-1)[0],A.SIDE[1].at(-1)[0]],[corner[-1],corner[1]]),hem+(y-A.HEM_Y)*A.HEM_BOW]);
@@ -379,42 +398,54 @@ function topPoints(item,A,body,plan,s,face,below){
 }
 
 // ---- trousers ---------------------------------------------------------------
-function pantsPoints(A,body,plan,s){
-  const G=data.garments.pants,K=G.kinds[A.kind],sp=K.spec,e=edgesOf('pants',A.kind),M=G.sizes.M;
+// His hang from the hips; her jeans sit at the narrowest place and are moved one leg at a time,
+// because their legs are drawn apart and worn close together.
+const jeansWaist=['pants-f'];
+function pantsPoints(item,A,body,plan,s){
+  const G=data.garments[item],K=G.kinds[A.kind],sp=K.spec,e=edgesOf(item,A.kind),M=G.sizes.M,both=!jeansWaist.includes(item);
   const CX=A.place.CX,V=A.V,ref=refBody(A),rt=ratio(body,ref,'trunk'),zWaist=zOf(A,sp.top);
   let hips=0,zHip=0;
   for(let z=.45*A.HCM;z<.56*A.HCM;z+=.5)if(body.roundAt(z)>hips){hips=body.roundAt(z);zHip=z;}
-  const info={waistGap:2*s.waist-body.roundAt(zWaist),hipEase:2*s.hip-hips};
-  const crotch=sp.crotch+(s.rise-M.rise)*V,hem=Math.min(sp.top+(s.length-1)*V,A.SOLE-1.2*V),zCrotch=zOf(A,crotch);
+  const info={waistGap:2*s.waist-(both?body.roundAt(zWaist):body.waist),hipEase:2*s.hip-hips},apart={};
+  const crotch=sp.crotch+(both?s.rise-M.rise:0)*V,hem=Math.min(sp.top+(s.length-1)*V,A.SOLE-1.2*V),zCrotch=zOf(A,crotch);
   info.hem=hem;info.floor=zOf(A,sp.top)-(s.length-1);
   const S=[],D=[];
   const hipEdge=(y,side)=>{
-    const z=zOf(A,y),ease=interp(z,[zCrotch,zHip,zWaist],[2*s.hip,2*s.hip,2*s.waist])-body.roundAt(z),r=Math.trunc(y);
+    const z=zOf(A,y),ease=both?interp(z,[zCrotch,zHip,zWaist],[2*s.hip,2*s.hip,2*s.waist])-body.roundAt(z):interp(z,[zHip,zWaist],[info.hipEase,info.waistGap]),r=Math.trunc(y);
     const px=(A.src.bR[r]-A.src.bL[r])/ref.widthAt(z);
     return CX+(A.src[side<0?'bL':'bR'][r]-CX)*rt(z)+side*(Math.max(ease,0)/(2*Math.PI)*.9+.35)*px;
   };
+  const legWide=(z,cloth)=>(body.legWidthAt(z)+Math.max(Math.max(cloth-body.legRoundAt(z),0)/Math.PI*.85,.5))*V;
   for(const [side,o,i] of [[-1,'L','l'],[1,'R','r']]){
     const end=sp.hem[side<0?0:1],down=y=>interp(y,[sp.top,sp.crotch,end],[sp.top,crotch,hem]);
     for(const y of linspace(sp.top,sp.crotch-14,7)){S.push([e[o][Math.trunc(y)],y]);D.push([hipEdge(down(y),side),down(y)]);}
-    const xHip=D.at(-1)[0],[t,n]=side<0?['tL','nL']:['tR','nR'];
+    const xHip=D.at(-1)[0],[t,n]=side<0?['tL','nL']:['tR','nR'],Sl=both?S:[],Dl=both?D:[];
+    let first=0;
+    apart[side]=[Sl,Dl];
     linspace(sp.crotch+22,end-2,20).forEach((y,k)=>{
-      const yn=down(y),r=Math.trunc(y),rn=Math.trunc(Math.min(yn,H-1)),z=Math.max(zOf(A,yn),14),f=clamp((crotch-yn)/(crotch-hem),0,1);
-      const cloth=2*(s.hem+(s.thigh-s.hem)*(1-f)**1.25),free=Math.max(cloth-body.legRoundAt(z),0);
-      const wide=(body.legWidthAt(z)+Math.max(free/Math.PI*.85,.5))*V;
+      const yn=down(y),r=Math.trunc(y),rn=Math.trunc(Math.min(yn,H-1)),z=clamp(zOf(A,yn),14,both?Infinity:.4625*A.HCM),f=clamp((crotch-yn)/(crotch-hem),0,1);
+      let wide=legWide(z,2*(s.hem+(s.thigh-s.hem)*(1-f)**1.25));
+      if(!both){ // denim falls from the thigh instead of following the leg in at the knee
+        if(k<3)first=Math.max(first,wide);
+        wide=Math.max(wide,wide+.75*(first*(1-f)+legWide(Math.max(zOf(A,hem),14),2*s.hem)*f-wide));
+      }
       const shift=((plan[t][rn]+plan[n][rn])-(A.src[t][r]+A.src[n][r]))/2,mid=(e[o][r]+e[i][r])/2+shift*(1-f),blend=clamp(k/5,0,1);
       const xo=xHip*(1-blend)+(mid+side*wide/2)*blend,gap=1.5+16*f**.8*clamp(1.2-wide/(15*V),.15,1);
       const xi=side*Math.max(side*(mid-side*wide/2),side*(CX+side*gap));
-      S.push([e[o][r],y],[e[i][r],y],[(e[o][r]+e[i][r])/2,y]);D.push([xo,yn],[xi,yn],[(xo+xi)/2,yn]);
+      const q=both?r:Math.min(r,end-14); // the rolled hem has round corners: go by the leg above it
+      Sl.push([e[o][q],y],[e[i][q],y],[(e[o][q]+e[i][q])/2,y]);Dl.push([xo,yn],[xi,yn],[(xo+xi)/2,yn]);
     });
   }
   S.push([CX,K.topMid],[CX,(sp.top+sp.crotch)/2],[CX,sp.crotch]);D.push([CX,K.topMid],[CX,(sp.top+crotch)/2],[CX,crotch]);
   // the hems, one arched line per leg
   info.legs=[-1,1].map(side=>{
-    const xs=D.filter(p=>p[1]>hem-3&&(p[0]-CX)*side>0).map(p=>p[0]);
+    const xs=(both?D:apart[side][1]).filter(p=>p[1]>hem-3&&(p[0]-CX)*side>0).map(p=>p[0]);
     return [minOf(xs),maxOf(xs)];
   });
   info.top=sp.top;
-  return {pieces:{cloth:[S,D]},info,order:['cloth']};
+  if(both)return {pieces:{cloth:[S,D]},info,order:['cloth']};
+  const leg=side=>[[...S,...apart[side][0]],[...D,...apart[side][1]]];
+  return {pieces:{left:leg(-1),right:leg(1)},info,order:['left','right']};
 }
 
 // ---- long skirt ---------------------------------------------------------------
@@ -454,9 +485,11 @@ function skirtPoints(A,body,plan,s){
   return {pieces:{cloth:[S,D]},info,order:['cloth']};
 }
 // Control points for one garment: how the drawing moves onto this body in this size.
+const TEES=new Set(['tee','tee-f']),PANTS=new Set(['pants','pants-f']);
+export const isBottom=item=>PANTS.has(item)||item==='skirt';
 export function garmentPoints(item,A,body,plan,size,{face=0,below=plan}={}){
-  if(item==='tee')return teePoints(A,body,plan,size,below);
-  if(item==='pants')return pantsPoints(A,body,plan,size);
+  if(TEES.has(item))return teePoints(item,A,body,plan,size,below);
+  if(PANTS.has(item))return pantsPoints(item,A,body,plan,size);
   if(item==='skirt')return skirtPoints(A,body,plan,size);
   return topPoints(item,A,body,plan,size,face,below);
 }
@@ -677,8 +710,8 @@ const boxed=list=>{
 };
 function assemble(item,A,points,art){
   const {info}=points,flat=flatOf(art);
-  const gain=name=>item==='tee'?interp(info.chestEase,[0,12,28,50],[.45,.75,1,1.35]):
-    item==='pants'?interp(info.hipEase,[0,8,24],[.75,1,1.15]):item==='skirt'?interp(info.hipEase,[0,8,20],[.85,1,1.1]):
+  const gain=name=>item==='tee'?interp(info.chestEase,[0,12,28,50],[.45,.75,1,1.35]):item==='tee-f'?interp(info.chestEase,[-6,5,16,30],[.8,1,1.05,1.15]):
+    PANTS.has(item)?interp(info.hipEase,[0,8,24],[.75,1,1.15]):item==='skirt'?interp(info.hipEase,[0,8,20],[.85,1,1.1]):
     name.startsWith('sleeve')?1+.02*clamp(info.sleeveExtra,0,8):interp(info.chestEase,[0,10,28],[.8,1,1.12]);
   const list=points.order.map(name=>warpPiece(toned(art[name],flat,gain(name)),A,...points.pieces[name]));
   const total=boxed(list);
@@ -990,7 +1023,7 @@ export function garmentLayer(item,A,body,plan,size,art,{face=0,below=plan}={}){
   const points=garmentPoints(item,A,body,plan,size,{face,below}),{info}=points,cloth=assemble(item,A,points,art);
   if(item==='tee'||item==='shirt'||item==='shirt-f')bellyAndPull(cloth,A,plan,body,info);
   if(LONG.has(item))tidy(cloth,A,info,data.garments[item].pale);
-  if(item==='pants')eachPixel(cloth,A,(o,X,r)=>{ // one clean hem per leg, arched over the instep
+  if(PANTS.has(item))eachPixel(cloth,A,(o,X,r)=>{ // one clean hem per leg, arched over the instep
     if(r<=info.hem-30)return;
     const [lo,hi]=info.legs[X<A.place.CX?0:1],u=clamp((X-(lo+hi)/2)/((hi-lo)/2),-1.3,1.3);
     const keep=clamp((info.hem-5+5*u*u-32*Math.max(Math.abs(u)-.9,0)-artY(A,cloth.y+((o/4/cloth.w)|0)))*SY+.5,0,1);
@@ -1037,15 +1070,22 @@ export function drawFigure({sex,mass,body,parts,keepHead=false}){
   }
   if(legs?.item){
     // shorts and thighs may not show beside the cloth; the body stays down to the waistband
-    const {cloth,info:made}=bottom,skirt=legs.item==='skirt',seen=new Float32Array(base.w),any=new Uint8Array(base.w);
+    const {cloth,info:made}=bottom,skirt=legs.item==='skirt',high=jeansWaist.includes(legs.item),seen=new Float32Array(base.w),any=new Uint8Array(base.w);
     const at=(x,y)=>{const X=x+base.x-cloth.x,Y=y+base.y-cloth.y;return X<0||Y<0||X>=cloth.w||Y>=cloth.h?0:cloth.d[(Y*cloth.w+X)*4+3];};
     for(let x=0;x<base.w;x++)for(let y=0;y<base.h;y++)if(at(x,y)>.9){any[x]=1;break;}
+    const span=high&&Array.from({length:base.h},(_,y)=>{ // where the jeans are on each row: nothing of the vest or the shorts shows beside them
+      let lo=0,hi=base.w-1;
+      while(lo<base.w&&at(lo,y)<=.9)lo++;
+      while(hi>lo&&at(hi,y)<=.9)hi--;
+      return lo<base.w?[lo,hi]:null;
+    });
     if(skirt)arms=layer(base.x,base.y,base.w,base.h);
     eachPixel(base,A,(o,X,r,x,y)=>{
       const a=at(x,y),beside=X<left(r)||X>right(r),hand=r<=A.hand+4;
       if(a>seen[x])seen[x]=a;
       if(arms&&beside&&hand){for(let k=0;k<4;k++)arms.d[o+k]=base.d[o+k];return;}
-      if(!(seen[x]>.9||!any[x])||(beside&&hand))return;
+      const aside=high&&span[y]&&(x<span[y][0]||x>span[y][1]);
+      if(!(seen[x]>.9||!any[x]||aside)||(beside&&hand))return;
       if(skirt?r<made.hem-60&&r>made.top-8:r>made.top+6&&r<made.hem-4)for(let k=0;k<4;k++)base.d[o+k]*=a;
     });
   }
@@ -1054,7 +1094,7 @@ export function drawFigure({sex,mass,body,parts,keepHead=false}){
   const wear=(part,made)=>{
     if(!part)return;
     if(part.cut&&!part.item)erase(pic,warpRows(part.cut,A,plan));
-    if(part.item&&part.item!=='pants')shadow(pic,made.cloth,part.item==='skirt'?8:part.item==='tee'?5:4,(part.item==='skirt'?7:6)*SX,part.item==='skirt'?.34:part.item==='tee'?.28:.3);
+    if(part.item&&!PANTS.has(part.item))shadow(pic,made.cloth,part.item==='skirt'?8:TEES.has(part.item)?5:4,(part.item==='skirt'?7:6)*SX,part.item==='skirt'?.34:TEES.has(part.item)?.28:.3);
     put(pic,made.cloth);
   };
   const shoes=find('shoes');
@@ -1111,24 +1151,26 @@ const more=(name,v)=>Math.abs(v)<.5?name+'剛好':name+(v>0?'多 ':'少 ')+Math.
 export function verdict(item,who,size){
   const {body,scale,sex}=who,HC=data.figures[sex].height,s=scaled(size,scale);
   const kind=kindFor(sex,who.mass);
-  if(item==='pants'||item==='skirt'){
+  if(isBottom(item)){
     const A=figure(sex,kind,'bare'),sp=data.garments[item].kinds[kind].spec,waistZ=zOf(A,sp.top);
-    const hip=(2*s.hip-body.hips)/scale,waist=(2*s.waist-(item==='skirt'?body.waist:body.roundAt(waistZ)))/scale;
-    const limit=item==='skirt'?{off:-20,tight:-13,hip:0}:{off:-99,tight:-10,hip:2};
+    const hip=(2*s.hip-body.hips)/scale,waist=(2*s.waist-(item==='pants'?body.roundAt(waistZ):body.waist))/scale;
+    const limit={skirt:{off:-20,tight:-13,hip:0},pants:{off:-99,tight:-10,hip:2},'pants-f':{off:-14,tight:-4.5,hip:2}}[item];
     const tag=hip<=-3||waist<=limit.off?'穿不下':hip<limit.hip||waist<limit.tight?'緊':hip<=12?'合身':hip<18?'寬鬆':'很寬';
     let from=zOf(A,sp.top); // a wide waistband slides down to where the body fills it
     if(item==='skirt')for(let z=from,low=Math.max(from-8,.52*HC);z>low;z-=.25){from=z;if(body.roundAt(z)>=2*s.waist-2)break;}
-    const floor=(from-s.length+(item==='pants'?1:0))/scale;
+    const floor=(from-s.length+(PANTS.has(item)?1:0))/scale;
     const length=item==='skirt'?'裙襬離地約 '+floor.toFixed(0)+' cm':floor>=14?'褲長偏短，露腳踝':floor>=6?'褲長到鞋口':floor>=1?'褲長蓋到鞋面':'褲長偏長，褲腳會堆在鞋上';
-    return {tag,fits:tag!=='穿不下',tight:tag==='緊'||tag==='穿不下',text:more('臀圍',hip)+'、'+more('腰圍',waist)+(waist<-2&&tag!=='穿不下'?'（腰頭要有鬆緊）':''),length,hip,waist,floor};
+    return {tag,fits:tag!=='穿不下',tight:tag==='緊'||tag==='穿不下',text:more('臀圍',hip)+'、'+more('腰圍',waist)+(waist<-2&&tag!=='穿不下'?item==='pants-f'?'（靠牛仔布撐開）':'（腰頭要有鬆緊）':''),length,hip,waist,floor};
   }
   const G=data.garments[item],under=2*Math.PI*(G.under||0),around=h=>interp(h,[.5*HC,.61*HC,.72*HC],[2*s.chest,2*(s.waist??s.chest),2*s.chest]);
   const ease=h=>(around(h)-under-body.roundAt(h))/scale,chest=ease(.72*HC),A=figure(sex,kind,'worn'),hem=hemRow(A,body,s.length,G.under||0,60);
   const belly=minOf([.66,.61,.56,.5].filter(f=>yOf(A,f*HC)<hem-20).map(f=>ease(f*HC)).concat(chest));
   const shirt=item==='shirt'||item==='shirt-f',button=shirt;
-  const steps=shirt?[[5,'緊'],[13,'貼身'],[28.5,'合身'],[38,'寬鬆']]:[[5,'緊'],[13,'合身'],[24,'寬鬆']];
+  const steps=item==='shirt-f'?[[5,'緊'],[13,'貼身'],[22,'合身'],[32,'寬鬆']]:shirt?[[5,'緊'],[13,'貼身'],[28.5,'合身'],[38,'寬鬆']]:
+    item==='tee-f'?[[2.5,'緊'],[10,'合身'],[18,'寬鬆']]:[[5,'緊'],[13,'合身'],[24,'寬鬆']];
   let tag=(steps.find(([lim])=>chest<lim)||[0,'很寬'])[1];
   if(button&&chest<0)tag='扣不起來';
+  else if(item==='tee-f'){if(tag!=='緊'&&belly<-7)tag='下襬緊';} // knitted cotton: women choose sizes a few cm smaller than their hips
   else if(tag!=='緊'&&belly<2)tag=button?belly<-2?'下面扣不起來':'下面緊':'肚子緊';
   const low=belly<chest-3&&belly<12?'、'+more(sex==='f'?'臀圍':'腰腹',belly):'';
   return {tag,fits:true,tight:/緊|扣不/.test(tag),text:more('胸圍',chest)+low,chest,belly};
